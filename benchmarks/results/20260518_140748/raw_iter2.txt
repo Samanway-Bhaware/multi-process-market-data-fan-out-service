@@ -1,0 +1,19 @@
+mktdata benchmark  N=10000000  ring_capacity=65536
+
+=== Ring Buffer SPSC Throughput (65536-slot ring) ===
+  Messages   : 10000000
+  Elapsed    : 2.358 s
+  Throughput : 4.24 M msg/s
+  Latency p50: 0 µs
+  Latency p99: 12401 µs
+  Latency p99.9: 15867 µs
+  Latency mean: 1870.35 µs
+
+=== 8-Shard Fan-out Throughput ===
+  Written    : 10000000 msgs
+  Read       : 10000000 msgs
+  Throughput : 2.36 M msg/s
+
+=== HRW Consistent Hash Throughput ===
+  Hashes/sec : 3164 M/s
+  Ns/hash    : 0.3 ns

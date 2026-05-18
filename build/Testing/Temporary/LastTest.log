@@ -1,0 +1,725 @@
+Start testing: May 18 14:01 BST
+----------------------------------------------------------
+1/26 Testing: RingBuffer.SingleThreadedPushPop
+1/26 Test: RingBuffer.SingleThreadedPushPop
+Command: "/Users/samanway/Desktop/qrt/build/test_ring_buffer" "--gtest_filter=RingBuffer.SingleThreadedPushPop" "--gtest_also_run_disabled_tests"
+Directory: /Users/samanway/Desktop/qrt/build
+"RingBuffer.SingleThreadedPushPop" start time: May 18 14:01 BST
+Output:
+----------------------------------------------------------
+Running main() from /private/var/folders/nz/j6p8yfhx1mv_0grj5xl4650h0000gp/T/abs_6094xsvp9s/croot/yaml-cpp-split_1714510906468/work/test/gtest-1.11.0/googletest/src/gtest_main.cc
+Note: Google Test filter = RingBuffer.SingleThreadedPushPop
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from RingBuffer
+[ RUN      ] RingBuffer.SingleThreadedPushPop
+[       OK ] RingBuffer.SingleThreadedPushPop (0 ms)
+[----------] 1 test from RingBuffer (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.02 sec
+----------------------------------------------------------
+Test Passed.
+"RingBuffer.SingleThreadedPushPop" end time: May 18 14:01 BST
+"RingBuffer.SingleThreadedPushPop" time elapsed: 00:00:00
+----------------------------------------------------------
+
+2/26 Testing: RingBuffer.SPSCThroughput
+2/26 Test: RingBuffer.SPSCThroughput
+Command: "/Users/samanway/Desktop/qrt/build/test_ring_buffer" "--gtest_filter=RingBuffer.SPSCThroughput" "--gtest_also_run_disabled_tests"
+Directory: /Users/samanway/Desktop/qrt/build
+"RingBuffer.SPSCThroughput" start time: May 18 14:01 BST
+Output:
+----------------------------------------------------------
+Running main() from /private/var/folders/nz/j6p8yfhx1mv_0grj5xl4650h0000gp/T/abs_6094xsvp9s/croot/yaml-cpp-split_1714510906468/work/test/gtest-1.11.0/googletest/src/gtest_main.cc
+Note: Google Test filter = RingBuffer.SPSCThroughput
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from RingBuffer
+[ RUN      ] RingBuffer.SPSCThroughput
+[       OK ] RingBuffer.SPSCThroughput (227 ms)
+[----------] 1 test from RingBuffer (227 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (227 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.24 sec
+----------------------------------------------------------
+Test Passed.
+"RingBuffer.SPSCThroughput" end time: May 18 14:01 BST
+"RingBuffer.SPSCThroughput" time elapsed: 00:00:00
+----------------------------------------------------------
+
+3/26 Testing: RingBuffer.CreditFlowControl
+3/26 Test: RingBuffer.CreditFlowControl
+Command: "/Users/samanway/Desktop/qrt/build/test_ring_buffer" "--gtest_filter=RingBuffer.CreditFlowControl" "--gtest_also_run_disabled_tests"
+Directory: /Users/samanway/Desktop/qrt/build
+"RingBuffer.CreditFlowControl" start time: May 18 14:01 BST
+Output:
+----------------------------------------------------------
+Running main() from /private/var/folders/nz/j6p8yfhx1mv_0grj5xl4650h0000gp/T/abs_6094xsvp9s/croot/yaml-cpp-split_1714510906468/work/test/gtest-1.11.0/googletest/src/gtest_main.cc
+Note: Google Test filter = RingBuffer.CreditFlowControl
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from RingBuffer
+[ RUN      ] RingBuffer.CreditFlowControl
+[       OK ] RingBuffer.CreditFlowControl (0 ms)
+[----------] 1 test from RingBuffer (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"RingBuffer.CreditFlowControl" end time: May 18 14:01 BST
+"RingBuffer.CreditFlowControl" time elapsed: 00:00:00
+----------------------------------------------------------
+
+4/26 Testing: RingBuffer.WrapAround
+4/26 Test: RingBuffer.WrapAround
+Command: "/Users/samanway/Desktop/qrt/build/test_ring_buffer" "--gtest_filter=RingBuffer.WrapAround" "--gtest_also_run_disabled_tests"
+Directory: /Users/samanway/Desktop/qrt/build
+"RingBuffer.WrapAround" start time: May 18 14:01 BST
+Output:
+----------------------------------------------------------
+Running main() from /private/var/folders/nz/j6p8yfhx1mv_0grj5xl4650h0000gp/T/abs_6094xsvp9s/croot/yaml-cpp-split_1714510906468/work/test/gtest-1.11.0/googletest/src/gtest_main.cc
+Note: Google Test filter = RingBuffer.WrapAround
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from RingBuffer
+[ RUN      ] RingBuffer.WrapAround
+[       OK ] RingBuffer.WrapAround (0 ms)
+[----------] 1 test from RingBuffer (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"RingBuffer.WrapAround" end time: May 18 14:01 BST
+"RingBuffer.WrapAround" time elapsed: 00:00:00
+----------------------------------------------------------
+
+5/26 Testing: ConsistentHash.HRWDeterministic
+5/26 Test: ConsistentHash.HRWDeterministic
+Command: "/Users/samanway/Desktop/qrt/build/test_consistent_hash" "--gtest_filter=ConsistentHash.HRWDeterministic" "--gtest_also_run_disabled_tests"
+Directory: /Users/samanway/Desktop/qrt/build
+"ConsistentHash.HRWDeterministic" start time: May 18 14:01 BST
+Output:
+----------------------------------------------------------
+Running main() from /private/var/folders/nz/j6p8yfhx1mv_0grj5xl4650h0000gp/T/abs_6094xsvp9s/croot/yaml-cpp-split_1714510906468/work/test/gtest-1.11.0/googletest/src/gtest_main.cc
+Note: Google Test filter = ConsistentHash.HRWDeterministic
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from ConsistentHash
+[ RUN      ] ConsistentHash.HRWDeterministic
+[       OK ] ConsistentHash.HRWDeterministic (0 ms)
+[----------] 1 test from ConsistentHash (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"ConsistentHash.HRWDeterministic" end time: May 18 14:01 BST
+"ConsistentHash.HRWDeterministic" time elapsed: 00:00:00
+----------------------------------------------------------
+
+6/26 Testing: ConsistentHash.HRWDistribution
+6/26 Test: ConsistentHash.HRWDistribution
+Command: "/Users/samanway/Desktop/qrt/build/test_consistent_hash" "--gtest_filter=ConsistentHash.HRWDistribution" "--gtest_also_run_disabled_tests"
+Directory: /Users/samanway/Desktop/qrt/build
+"ConsistentHash.HRWDistribution" start time: May 18 14:01 BST
+Output:
+----------------------------------------------------------
+Running main() from /private/var/folders/nz/j6p8yfhx1mv_0grj5xl4650h0000gp/T/abs_6094xsvp9s/croot/yaml-cpp-split_1714510906468/work/test/gtest-1.11.0/googletest/src/gtest_main.cc
+Note: Google Test filter = ConsistentHash.HRWDistribution
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from ConsistentHash
+[ RUN      ] ConsistentHash.HRWDistribution
+[       OK ] ConsistentHash.HRWDistribution (0 ms)
+[----------] 1 test from ConsistentHash (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"ConsistentHash.HRWDistribution" end time: May 18 14:01 BST
+"ConsistentHash.HRWDistribution" time elapsed: 00:00:00
+----------------------------------------------------------
+
+7/26 Testing: ConsistentHash.HRWMinimalDisruption
+7/26 Test: ConsistentHash.HRWMinimalDisruption
+Command: "/Users/samanway/Desktop/qrt/build/test_consistent_hash" "--gtest_filter=ConsistentHash.HRWMinimalDisruption" "--gtest_also_run_disabled_tests"
+Directory: /Users/samanway/Desktop/qrt/build
+"ConsistentHash.HRWMinimalDisruption" start time: May 18 14:01 BST
+Output:
+----------------------------------------------------------
+Running main() from /private/var/folders/nz/j6p8yfhx1mv_0grj5xl4650h0000gp/T/abs_6094xsvp9s/croot/yaml-cpp-split_1714510906468/work/test/gtest-1.11.0/googletest/src/gtest_main.cc
+Note: Google Test filter = ConsistentHash.HRWMinimalDisruption
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from ConsistentHash
+[ RUN      ] ConsistentHash.HRWMinimalDisruption
+[       OK ] ConsistentHash.HRWMinimalDisruption (0 ms)
+[----------] 1 test from ConsistentHash (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"ConsistentHash.HRWMinimalDisruption" end time: May 18 14:01 BST
+"ConsistentHash.HRWMinimalDisruption" time elapsed: 00:00:00
+----------------------------------------------------------
+
+8/26 Testing: ConsistentHash.VNodeRingLookup
+8/26 Test: ConsistentHash.VNodeRingLookup
+Command: "/Users/samanway/Desktop/qrt/build/test_consistent_hash" "--gtest_filter=ConsistentHash.VNodeRingLookup" "--gtest_also_run_disabled_tests"
+Directory: /Users/samanway/Desktop/qrt/build
+"ConsistentHash.VNodeRingLookup" start time: May 18 14:01 BST
+Output:
+----------------------------------------------------------
+Running main() from /private/var/folders/nz/j6p8yfhx1mv_0grj5xl4650h0000gp/T/abs_6094xsvp9s/croot/yaml-cpp-split_1714510906468/work/test/gtest-1.11.0/googletest/src/gtest_main.cc
+Note: Google Test filter = ConsistentHash.VNodeRingLookup
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from ConsistentHash
+[ RUN      ] ConsistentHash.VNodeRingLookup
+[       OK ] ConsistentHash.VNodeRingLookup (0 ms)
+[----------] 1 test from ConsistentHash (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"ConsistentHash.VNodeRingLookup" end time: May 18 14:01 BST
+"ConsistentHash.VNodeRingLookup" time elapsed: 00:00:00
+----------------------------------------------------------
+
+9/26 Testing: ConsistentHash.VNodeRingRemoveShard
+9/26 Test: ConsistentHash.VNodeRingRemoveShard
+Command: "/Users/samanway/Desktop/qrt/build/test_consistent_hash" "--gtest_filter=ConsistentHash.VNodeRingRemoveShard" "--gtest_also_run_disabled_tests"
+Directory: /Users/samanway/Desktop/qrt/build
+"ConsistentHash.VNodeRingRemoveShard" start time: May 18 14:01 BST
+Output:
+----------------------------------------------------------
+Running main() from /private/var/folders/nz/j6p8yfhx1mv_0grj5xl4650h0000gp/T/abs_6094xsvp9s/croot/yaml-cpp-split_1714510906468/work/test/gtest-1.11.0/googletest/src/gtest_main.cc
+Note: Google Test filter = ConsistentHash.VNodeRingRemoveShard
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from ConsistentHash
+[ RUN      ] ConsistentHash.VNodeRingRemoveShard
+[       OK ] ConsistentHash.VNodeRingRemoveShard (0 ms)
+[----------] 1 test from ConsistentHash (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"ConsistentHash.VNodeRingRemoveShard" end time: May 18 14:01 BST
+"ConsistentHash.VNodeRingRemoveShard" time elapsed: 00:00:00
+----------------------------------------------------------
+
+10/26 Testing: SequenceTracker.InitialBuffering
+10/26 Test: SequenceTracker.InitialBuffering
+Command: "/Users/samanway/Desktop/qrt/build/test_sequence_tracker" "--gtest_filter=SequenceTracker.InitialBuffering" "--gtest_also_run_disabled_tests"
+Directory: /Users/samanway/Desktop/qrt/build
+"SequenceTracker.InitialBuffering" start time: May 18 14:01 BST
+Output:
+----------------------------------------------------------
+Running main() from /private/var/folders/nz/j6p8yfhx1mv_0grj5xl4650h0000gp/T/abs_6094xsvp9s/croot/yaml-cpp-split_1714510906468/work/test/gtest-1.11.0/googletest/src/gtest_main.cc
+Note: Google Test filter = SequenceTracker.InitialBuffering
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from SequenceTracker
+[ RUN      ] SequenceTracker.InitialBuffering
+[       OK ] SequenceTracker.InitialBuffering (0 ms)
+[----------] 1 test from SequenceTracker (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"SequenceTracker.InitialBuffering" end time: May 18 14:01 BST
+"SequenceTracker.InitialBuffering" time elapsed: 00:00:00
+----------------------------------------------------------
+
+11/26 Testing: SequenceTracker.SnapshotAnchorsAndAppliesBuffer
+11/26 Test: SequenceTracker.SnapshotAnchorsAndAppliesBuffer
+Command: "/Users/samanway/Desktop/qrt/build/test_sequence_tracker" "--gtest_filter=SequenceTracker.SnapshotAnchorsAndAppliesBuffer" "--gtest_also_run_disabled_tests"
+Directory: /Users/samanway/Desktop/qrt/build
+"SequenceTracker.SnapshotAnchorsAndAppliesBuffer" start time: May 18 14:01 BST
+Output:
+----------------------------------------------------------
+Running main() from /private/var/folders/nz/j6p8yfhx1mv_0grj5xl4650h0000gp/T/abs_6094xsvp9s/croot/yaml-cpp-split_1714510906468/work/test/gtest-1.11.0/googletest/src/gtest_main.cc
+Note: Google Test filter = SequenceTracker.SnapshotAnchorsAndAppliesBuffer
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from SequenceTracker
+[ RUN      ] SequenceTracker.SnapshotAnchorsAndAppliesBuffer
+[1779109297.897][INF] [BTCUSDT] Synced at lastUpdateId=5
+[       OK ] SequenceTracker.SnapshotAnchorsAndAppliesBuffer (0 ms)
+[----------] 1 test from SequenceTracker (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"SequenceTracker.SnapshotAnchorsAndAppliesBuffer" end time: May 18 14:01 BST
+"SequenceTracker.SnapshotAnchorsAndAppliesBuffer" time elapsed: 00:00:00
+----------------------------------------------------------
+
+12/26 Testing: SequenceTracker.NormalDelivery
+12/26 Test: SequenceTracker.NormalDelivery
+Command: "/Users/samanway/Desktop/qrt/build/test_sequence_tracker" "--gtest_filter=SequenceTracker.NormalDelivery" "--gtest_also_run_disabled_tests"
+Directory: /Users/samanway/Desktop/qrt/build
+"SequenceTracker.NormalDelivery" start time: May 18 14:01 BST
+Output:
+----------------------------------------------------------
+Running main() from /private/var/folders/nz/j6p8yfhx1mv_0grj5xl4650h0000gp/T/abs_6094xsvp9s/croot/yaml-cpp-split_1714510906468/work/test/gtest-1.11.0/googletest/src/gtest_main.cc
+Note: Google Test filter = SequenceTracker.NormalDelivery
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from SequenceTracker
+[ RUN      ] SequenceTracker.NormalDelivery
+[1779109297.904][INF] [ETHUSDT] Synced at lastUpdateId=100
+[       OK ] SequenceTracker.NormalDelivery (0 ms)
+[----------] 1 test from SequenceTracker (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"SequenceTracker.NormalDelivery" end time: May 18 14:01 BST
+"SequenceTracker.NormalDelivery" time elapsed: 00:00:00
+----------------------------------------------------------
+
+13/26 Testing: SequenceTracker.GapDetection
+13/26 Test: SequenceTracker.GapDetection
+Command: "/Users/samanway/Desktop/qrt/build/test_sequence_tracker" "--gtest_filter=SequenceTracker.GapDetection" "--gtest_also_run_disabled_tests"
+Directory: /Users/samanway/Desktop/qrt/build
+"SequenceTracker.GapDetection" start time: May 18 14:01 BST
+Output:
+----------------------------------------------------------
+Running main() from /private/var/folders/nz/j6p8yfhx1mv_0grj5xl4650h0000gp/T/abs_6094xsvp9s/croot/yaml-cpp-split_1714510906468/work/test/gtest-1.11.0/googletest/src/gtest_main.cc
+Note: Google Test filter = SequenceTracker.GapDetection
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from SequenceTracker
+[ RUN      ] SequenceTracker.GapDetection
+[1779109297.912][INF] [BTCUSDT] Synced at lastUpdateId=100
+[1779109297.912][WRN] [BTCUSDT] Gap detected: expected U=106 got U=200 (gap #1)
+[1779109297.912][INF] [BTCUSDT] Synced at lastUpdateId=210
+[       OK ] SequenceTracker.GapDetection (0 ms)
+[----------] 1 test from SequenceTracker (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"SequenceTracker.GapDetection" end time: May 18 14:01 BST
+"SequenceTracker.GapDetection" time elapsed: 00:00:00
+----------------------------------------------------------
+
+14/26 Testing: SequenceTracker.StaleEventsDiscarded
+14/26 Test: SequenceTracker.StaleEventsDiscarded
+Command: "/Users/samanway/Desktop/qrt/build/test_sequence_tracker" "--gtest_filter=SequenceTracker.StaleEventsDiscarded" "--gtest_also_run_disabled_tests"
+Directory: /Users/samanway/Desktop/qrt/build
+"SequenceTracker.StaleEventsDiscarded" start time: May 18 14:01 BST
+Output:
+----------------------------------------------------------
+Running main() from /private/var/folders/nz/j6p8yfhx1mv_0grj5xl4650h0000gp/T/abs_6094xsvp9s/croot/yaml-cpp-split_1714510906468/work/test/gtest-1.11.0/googletest/src/gtest_main.cc
+Note: Google Test filter = SequenceTracker.StaleEventsDiscarded
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from SequenceTracker
+[ RUN      ] SequenceTracker.StaleEventsDiscarded
+[1779109297.919][INF] [BTCUSDT] Synced at lastUpdateId=100
+[       OK ] SequenceTracker.StaleEventsDiscarded (0 ms)
+[----------] 1 test from SequenceTracker (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"SequenceTracker.StaleEventsDiscarded" end time: May 18 14:01 BST
+"SequenceTracker.StaleEventsDiscarded" time elapsed: 00:00:00
+----------------------------------------------------------
+
+15/26 Testing: BinanceAnchoring.NominalPath
+15/26 Test: BinanceAnchoring.NominalPath
+Command: "/Users/samanway/Desktop/qrt/build/test_binance_anchoring" "--gtest_filter=BinanceAnchoring.NominalPath" "--gtest_also_run_disabled_tests"
+Directory: /Users/samanway/Desktop/qrt/build
+"BinanceAnchoring.NominalPath" start time: May 18 14:01 BST
+Output:
+----------------------------------------------------------
+Running main() from /private/var/folders/nz/j6p8yfhx1mv_0grj5xl4650h0000gp/T/abs_6094xsvp9s/croot/yaml-cpp-split_1714510906468/work/test/gtest-1.11.0/googletest/src/gtest_main.cc
+Note: Google Test filter = BinanceAnchoring.NominalPath
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from BinanceAnchoring
+[ RUN      ] BinanceAnchoring.NominalPath
+[1779109297.927][INF] [BTCUSDT] Synced at lastUpdateId=100
+[       OK ] BinanceAnchoring.NominalPath (0 ms)
+[----------] 1 test from BinanceAnchoring (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"BinanceAnchoring.NominalPath" end time: May 18 14:01 BST
+"BinanceAnchoring.NominalPath" time elapsed: 00:00:00
+----------------------------------------------------------
+
+16/26 Testing: BinanceAnchoring.AllEventsDiscarded
+16/26 Test: BinanceAnchoring.AllEventsDiscarded
+Command: "/Users/samanway/Desktop/qrt/build/test_binance_anchoring" "--gtest_filter=BinanceAnchoring.AllEventsDiscarded" "--gtest_also_run_disabled_tests"
+Directory: /Users/samanway/Desktop/qrt/build
+"BinanceAnchoring.AllEventsDiscarded" start time: May 18 14:01 BST
+Output:
+----------------------------------------------------------
+Running main() from /private/var/folders/nz/j6p8yfhx1mv_0grj5xl4650h0000gp/T/abs_6094xsvp9s/croot/yaml-cpp-split_1714510906468/work/test/gtest-1.11.0/googletest/src/gtest_main.cc
+Note: Google Test filter = BinanceAnchoring.AllEventsDiscarded
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from BinanceAnchoring
+[ RUN      ] BinanceAnchoring.AllEventsDiscarded
+[1779109297.936][INF] [BTCUSDT] Synced at lastUpdateId=100
+[       OK ] BinanceAnchoring.AllEventsDiscarded (0 ms)
+[----------] 1 test from BinanceAnchoring (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"BinanceAnchoring.AllEventsDiscarded" end time: May 18 14:01 BST
+"BinanceAnchoring.AllEventsDiscarded" time elapsed: 00:00:00
+----------------------------------------------------------
+
+17/26 Testing: BinanceAnchoring.AnchoringFailure
+17/26 Test: BinanceAnchoring.AnchoringFailure
+Command: "/Users/samanway/Desktop/qrt/build/test_binance_anchoring" "--gtest_filter=BinanceAnchoring.AnchoringFailure" "--gtest_also_run_disabled_tests"
+Directory: /Users/samanway/Desktop/qrt/build
+"BinanceAnchoring.AnchoringFailure" start time: May 18 14:01 BST
+Output:
+----------------------------------------------------------
+Running main() from /private/var/folders/nz/j6p8yfhx1mv_0grj5xl4650h0000gp/T/abs_6094xsvp9s/croot/yaml-cpp-split_1714510906468/work/test/gtest-1.11.0/googletest/src/gtest_main.cc
+Note: Google Test filter = BinanceAnchoring.AnchoringFailure
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from BinanceAnchoring
+[ RUN      ] BinanceAnchoring.AnchoringFailure
+[1779109297.945][WRN] [BTCUSDT] Anchoring failed: need U<=100 but got U=105; re-requesting snapshot
+[       OK ] BinanceAnchoring.AnchoringFailure (0 ms)
+[----------] 1 test from BinanceAnchoring (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"BinanceAnchoring.AnchoringFailure" end time: May 18 14:01 BST
+"BinanceAnchoring.AnchoringFailure" time elapsed: 00:00:00
+----------------------------------------------------------
+
+18/26 Testing: BinanceAnchoring.GapDetectedInSynced
+18/26 Test: BinanceAnchoring.GapDetectedInSynced
+Command: "/Users/samanway/Desktop/qrt/build/test_binance_anchoring" "--gtest_filter=BinanceAnchoring.GapDetectedInSynced" "--gtest_also_run_disabled_tests"
+Directory: /Users/samanway/Desktop/qrt/build
+"BinanceAnchoring.GapDetectedInSynced" start time: May 18 14:01 BST
+Output:
+----------------------------------------------------------
+Running main() from /private/var/folders/nz/j6p8yfhx1mv_0grj5xl4650h0000gp/T/abs_6094xsvp9s/croot/yaml-cpp-split_1714510906468/work/test/gtest-1.11.0/googletest/src/gtest_main.cc
+Note: Google Test filter = BinanceAnchoring.GapDetectedInSynced
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from BinanceAnchoring
+[ RUN      ] BinanceAnchoring.GapDetectedInSynced
+[1779109297.951][INF] [BTCUSDT] Synced at lastUpdateId=100
+[1779109297.951][WRN] [BTCUSDT] Gap detected: expected U=106 got U=110 (gap #1)
+[1779109297.951][INF] [BTCUSDT] Synced at lastUpdateId=109
+[       OK ] BinanceAnchoring.GapDetectedInSynced (0 ms)
+[----------] 1 test from BinanceAnchoring (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"BinanceAnchoring.GapDetectedInSynced" end time: May 18 14:01 BST
+"BinanceAnchoring.GapDetectedInSynced" time elapsed: 00:00:00
+----------------------------------------------------------
+
+19/26 Testing: BinanceAnchoring.StaleEventDiscarded
+19/26 Test: BinanceAnchoring.StaleEventDiscarded
+Command: "/Users/samanway/Desktop/qrt/build/test_binance_anchoring" "--gtest_filter=BinanceAnchoring.StaleEventDiscarded" "--gtest_also_run_disabled_tests"
+Directory: /Users/samanway/Desktop/qrt/build
+"BinanceAnchoring.StaleEventDiscarded" start time: May 18 14:01 BST
+Output:
+----------------------------------------------------------
+Running main() from /private/var/folders/nz/j6p8yfhx1mv_0grj5xl4650h0000gp/T/abs_6094xsvp9s/croot/yaml-cpp-split_1714510906468/work/test/gtest-1.11.0/googletest/src/gtest_main.cc
+Note: Google Test filter = BinanceAnchoring.StaleEventDiscarded
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from BinanceAnchoring
+[ RUN      ] BinanceAnchoring.StaleEventDiscarded
+[1779109297.957][INF] [BTCUSDT] Synced at lastUpdateId=100
+[       OK ] BinanceAnchoring.StaleEventDiscarded (0 ms)
+[----------] 1 test from BinanceAnchoring (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"BinanceAnchoring.StaleEventDiscarded" end time: May 18 14:01 BST
+"BinanceAnchoring.StaleEventDiscarded" time elapsed: 00:00:00
+----------------------------------------------------------
+
+20/26 Testing: BinanceAnchoring.MaxBufferEvictsOldest
+20/26 Test: BinanceAnchoring.MaxBufferEvictsOldest
+Command: "/Users/samanway/Desktop/qrt/build/test_binance_anchoring" "--gtest_filter=BinanceAnchoring.MaxBufferEvictsOldest" "--gtest_also_run_disabled_tests"
+Directory: /Users/samanway/Desktop/qrt/build
+"BinanceAnchoring.MaxBufferEvictsOldest" start time: May 18 14:01 BST
+Output:
+----------------------------------------------------------
+Running main() from /private/var/folders/nz/j6p8yfhx1mv_0grj5xl4650h0000gp/T/abs_6094xsvp9s/croot/yaml-cpp-split_1714510906468/work/test/gtest-1.11.0/googletest/src/gtest_main.cc
+Note: Google Test filter = BinanceAnchoring.MaxBufferEvictsOldest
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from BinanceAnchoring
+[ RUN      ] BinanceAnchoring.MaxBufferEvictsOldest
+[1779109297.964][INF] [BTCUSDT] Synced at lastUpdateId=1
+[       OK ] BinanceAnchoring.MaxBufferEvictsOldest (0 ms)
+[----------] 1 test from BinanceAnchoring (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"BinanceAnchoring.MaxBufferEvictsOldest" end time: May 18 14:01 BST
+"BinanceAnchoring.MaxBufferEvictsOldest" time elapsed: 00:00:00
+----------------------------------------------------------
+
+21/26 Testing: ClockResolution.MonotonicRawResolution
+21/26 Test: ClockResolution.MonotonicRawResolution
+Command: "/Users/samanway/Desktop/qrt/build/test_clock_resolution" "--gtest_filter=ClockResolution.MonotonicRawResolution" "--gtest_also_run_disabled_tests"
+Directory: /Users/samanway/Desktop/qrt/build
+"ClockResolution.MonotonicRawResolution" start time: May 18 14:01 BST
+Output:
+----------------------------------------------------------
+Running main() from /private/var/folders/nz/j6p8yfhx1mv_0grj5xl4650h0000gp/T/abs_6094xsvp9s/croot/yaml-cpp-split_1714510906468/work/test/gtest-1.11.0/googletest/src/gtest_main.cc
+Note: Google Test filter = ClockResolution.MonotonicRawResolution
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from ClockResolution
+[ RUN      ] ClockResolution.MonotonicRawResolution
+/Users/samanway/Desktop/qrt/tests/test_clock_resolution.cpp:42: Skipped
+CLOCK_MONOTONIC_RAW is Linux-only; skipping on this platform.
+[  SKIPPED ] ClockResolution.MonotonicRawResolution (0 ms)
+[----------] 1 test from ClockResolution (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 0 tests.
+[  SKIPPED ] 1 test, listed below:
+[  SKIPPED ] ClockResolution.MonotonicRawResolution
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Pass Reason:
+Skip regular expression found in output. Regex=[\[  SKIPPED \]]
+"ClockResolution.MonotonicRawResolution" end time: May 18 14:01 BST
+"ClockResolution.MonotonicRawResolution" time elapsed: 00:00:00
+----------------------------------------------------------
+
+22/26 Testing: ClockResolution.RealtimeResolution
+22/26 Test: ClockResolution.RealtimeResolution
+Command: "/Users/samanway/Desktop/qrt/build/test_clock_resolution" "--gtest_filter=ClockResolution.RealtimeResolution" "--gtest_also_run_disabled_tests"
+Directory: /Users/samanway/Desktop/qrt/build
+"ClockResolution.RealtimeResolution" start time: May 18 14:01 BST
+Output:
+----------------------------------------------------------
+Running main() from /private/var/folders/nz/j6p8yfhx1mv_0grj5xl4650h0000gp/T/abs_6094xsvp9s/croot/yaml-cpp-split_1714510906468/work/test/gtest-1.11.0/googletest/src/gtest_main.cc
+Note: Google Test filter = ClockResolution.RealtimeResolution
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from ClockResolution
+[ RUN      ] ClockResolution.RealtimeResolution
+[       OK ] ClockResolution.RealtimeResolution (0 ms)
+[----------] 1 test from ClockResolution (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"ClockResolution.RealtimeResolution" end time: May 18 14:01 BST
+"ClockResolution.RealtimeResolution" time elapsed: 00:00:00
+----------------------------------------------------------
+
+23/26 Testing: ClockResolution.MonotonicityNowNs
+23/26 Test: ClockResolution.MonotonicityNowNs
+Command: "/Users/samanway/Desktop/qrt/build/test_clock_resolution" "--gtest_filter=ClockResolution.MonotonicityNowNs" "--gtest_also_run_disabled_tests"
+Directory: /Users/samanway/Desktop/qrt/build
+"ClockResolution.MonotonicityNowNs" start time: May 18 14:01 BST
+Output:
+----------------------------------------------------------
+Running main() from /private/var/folders/nz/j6p8yfhx1mv_0grj5xl4650h0000gp/T/abs_6094xsvp9s/croot/yaml-cpp-split_1714510906468/work/test/gtest-1.11.0/googletest/src/gtest_main.cc
+Note: Google Test filter = ClockResolution.MonotonicityNowNs
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from ClockResolution
+[ RUN      ] ClockResolution.MonotonicityNowNs
+[       OK ] ClockResolution.MonotonicityNowNs (26 ms)
+[----------] 1 test from ClockResolution (26 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (26 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.04 sec
+----------------------------------------------------------
+Test Passed.
+"ClockResolution.MonotonicityNowNs" end time: May 18 14:01 BST
+"ClockResolution.MonotonicityNowNs" time elapsed: 00:00:00
+----------------------------------------------------------
+
+24/26 Testing: ClockResolution.WallNsResolution
+24/26 Test: ClockResolution.WallNsResolution
+Command: "/Users/samanway/Desktop/qrt/build/test_clock_resolution" "--gtest_filter=ClockResolution.WallNsResolution" "--gtest_also_run_disabled_tests"
+Directory: /Users/samanway/Desktop/qrt/build
+"ClockResolution.WallNsResolution" start time: May 18 14:01 BST
+Output:
+----------------------------------------------------------
+Running main() from /private/var/folders/nz/j6p8yfhx1mv_0grj5xl4650h0000gp/T/abs_6094xsvp9s/croot/yaml-cpp-split_1714510906468/work/test/gtest-1.11.0/googletest/src/gtest_main.cc
+Note: Google Test filter = ClockResolution.WallNsResolution
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from ClockResolution
+[ RUN      ] ClockResolution.WallNsResolution
+[       OK ] ClockResolution.WallNsResolution (1 ms)
+[----------] 1 test from ClockResolution (1 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (1 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"ClockResolution.WallNsResolution" end time: May 18 14:01 BST
+"ClockResolution.WallNsResolution" time elapsed: 00:00:00
+----------------------------------------------------------
+
+25/26 Testing: ClockResolution.MacroTypes
+25/26 Test: ClockResolution.MacroTypes
+Command: "/Users/samanway/Desktop/qrt/build/test_clock_resolution" "--gtest_filter=ClockResolution.MacroTypes" "--gtest_also_run_disabled_tests"
+Directory: /Users/samanway/Desktop/qrt/build
+"ClockResolution.MacroTypes" start time: May 18 14:01 BST
+Output:
+----------------------------------------------------------
+Running main() from /private/var/folders/nz/j6p8yfhx1mv_0grj5xl4650h0000gp/T/abs_6094xsvp9s/croot/yaml-cpp-split_1714510906468/work/test/gtest-1.11.0/googletest/src/gtest_main.cc
+Note: Google Test filter = ClockResolution.MacroTypes
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from ClockResolution
+[ RUN      ] ClockResolution.MacroTypes
+[       OK ] ClockResolution.MacroTypes (0 ms)
+[----------] 1 test from ClockResolution (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"ClockResolution.MacroTypes" end time: May 18 14:01 BST
+"ClockResolution.MacroTypes" time elapsed: 00:00:00
+----------------------------------------------------------
+
+26/26 Testing: ClockResolution.RingFloorMatchesClockRes
+26/26 Test: ClockResolution.RingFloorMatchesClockRes
+Command: "/Users/samanway/Desktop/qrt/build/test_clock_resolution" "--gtest_filter=ClockResolution.RingFloorMatchesClockRes" "--gtest_also_run_disabled_tests"
+Directory: /Users/samanway/Desktop/qrt/build
+"ClockResolution.RingFloorMatchesClockRes" start time: May 18 14:01 BST
+Output:
+----------------------------------------------------------
+Running main() from /private/var/folders/nz/j6p8yfhx1mv_0grj5xl4650h0000gp/T/abs_6094xsvp9s/croot/yaml-cpp-split_1714510906468/work/test/gtest-1.11.0/googletest/src/gtest_main.cc
+Note: Google Test filter = ClockResolution.RingFloorMatchesClockRes
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from ClockResolution
+[ RUN      ] ClockResolution.RingFloorMatchesClockRes
+  Ring floor: min=0 p50=0 p99=914000 p999=941000 mean=60940 (all ns); clock_res=1000 ns
+[       OK ] ClockResolution.RingFloorMatchesClockRes (14 ms)
+[----------] 1 test from ClockResolution (14 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (14 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.02 sec
+----------------------------------------------------------
+Test Passed.
+"ClockResolution.RingFloorMatchesClockRes" end time: May 18 14:01 BST
+"ClockResolution.RingFloorMatchesClockRes" time elapsed: 00:00:00
+----------------------------------------------------------
+
+End testing: May 18 14:01 BST

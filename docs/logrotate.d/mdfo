@@ -1,0 +1,40 @@
+# logrotate configuration for the MDFO control-plane daemon.
+#
+# Installation:
+#   sudo cp docs/logrotate.d/mdfo /etc/logrotate.d/mdfo
+#
+# The controller writes to stderr, which should be redirected by your
+# process supervisor (systemd, supervisord, etc.) to a file.
+#
+# Example systemd unit snippet:
+#   [Service]
+#   StandardError=append:/var/log/mdfo/controller.log
+#
+# Adjust the path below to match your deployment.
+
+/var/log/mdfo/*.log {
+    # Rotate daily; keep 14 days of history.
+    daily
+    rotate 14
+
+    # Compress rotated files (gzip by default).
+    compress
+    delaycompress
+
+    # Do not error if the log file is missing (e.g. before first start).
+    missingok
+    notifempty
+
+    # Truncate in place so the running process keeps writing to the same
+    # file descriptor.  No signal or restart needed.
+    copytruncate
+
+    # Use date-suffixed filenames for easy correlation with incidents.
+    dateext
+    dateformat -%Y%m%d
+
+    # Keep log files owned by the mdfo service account.
+    # Adjust user/group to match your deployment.
+    su mdfo mdfo
+    create 0640 mdfo mdfo
+}

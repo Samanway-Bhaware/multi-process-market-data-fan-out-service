@@ -1,0 +1,51 @@
+ingress:
+  ws_host: "stream.binance.com"
+  ws_port: "9443"
+  rest_host: "api.binance.com"
+  rest_port: "443"
+  reconnect_delay_ms: 1000
+  snapshot_depth_limit: 1000
+  symbols:
+    - BTCUSDT
+    - ETHUSDT
+    - BNBUSDT
+    - SOLUSDT
+    - XRPUSDT
+    - ADAUSDT
+    - DOGEUSDT
+    - DOTUSDT
+    - AVAXUSDT
+    - MATICUSDT
+    - LINKUSDT
+    - LTCUSDT
+    - UNIUSDT
+    - ATOMUSDT
+    - NEARUSDT
+    - APTUSDT
+
+shards:
+  count: 8
+  ring_capacity: 65536      # slots per ring; must be power of 2
+  use_hugepages: false       # set true on Linux for NUMA-optimized deployments
+  cpu_base: 0                # shard N pins to cpu_base + N
+  pin_cpus: false            # set true on Linux bare-metal (not container)
+
+consumers:
+  max_count: 16
+  initial_credits: 8192      # initial per-consumer credit budget
+  refill_threshold: 4096     # consumer batch-refills at this watermark
+  backpressure_policy: BLOCK # BLOCK | DROP_OLDEST | DROP_NEWEST
+  bp_timeout_ms: 100         # BLOCK policy: drop and log after this many ms
+
+# Per-symbol conflation overrides.
+# Default is FULL_L2 (all 20 bid/ask levels).
+# TOP_OF_BOOK reduces bandwidth for high-volatility symbols.
+conflation:
+  default: FULL_L2
+  BTCUSDT: TOP_OF_BOOK
+  ETHUSDT: TOP_OF_BOOK
+
+health:
+  heartbeat_interval_ms: 100   # shard heartbeat period
+  dead_threshold_ms: 1000      # declare shard dead if no heartbeat for this long
+  recovery_timeout_ms: 5000    # max time allowed for snapshot recovery

@@ -1,0 +1,83 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://mdfo/status_schema.json",
+  "title": "ControllerStatus",
+  "description": "Response schema for GET /status on the MDFO control plane.",
+  "type": "object",
+  "required": ["shards", "all_alive"],
+  "additionalProperties": false,
+  "properties": {
+    "all_alive": {
+      "type": "boolean",
+      "description": "True when every shard is heartbeating within the dead threshold."
+    },
+    "shards": {
+      "type": "array",
+      "description": "One entry per configured shard.",
+      "items": {
+        "$ref": "#/$defs/ShardStatus"
+      }
+    }
+  },
+  "$defs": {
+    "ShardStatus": {
+      "type": "object",
+      "required": [
+        "shard_id",
+        "running",
+        "pid",
+        "restart_count",
+        "uptime_s",
+        "alive",
+        "msgs_processed",
+        "gaps_detected",
+        "consecutive_misses"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "shard_id": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Zero-based shard index."
+        },
+        "running": {
+          "type": "boolean",
+          "description": "True if the OS process is currently alive."
+        },
+        "pid": {
+          "type": ["integer", "null"],
+          "description": "OS process ID, or null if the shard has never been started."
+        },
+        "restart_count": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Total number of times this shard has been (re)started."
+        },
+        "uptime_s": {
+          "type": "number",
+          "minimum": 0,
+          "description": "Seconds since the shard process last started."
+        },
+        "alive": {
+          "type": "boolean",
+          "description": "True when the shard's heartbeat is fresh (within dead_threshold_ms)."
+        },
+        "msgs_processed": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Cumulative ring-slot messages consumed by this shard."
+        },
+        "gaps_detected": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Cumulative sequence gaps detected by this shard."
+        },
+        "consecutive_misses": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Number of consecutive health-monitor polls with no fresh heartbeat."
+        }
+      }
+    }
+  }
+}
