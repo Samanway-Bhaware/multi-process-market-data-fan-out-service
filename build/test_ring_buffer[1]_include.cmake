@@ -1,0 +1,5 @@
+if(EXISTS "/Users/samanway/Desktop/qrt/build/test_ring_buffer[1]_tests.cmake")
+  include("/Users/samanway/Desktop/qrt/build/test_ring_buffer[1]_tests.cmake")
+else()
+  add_test(test_ring_buffer_NOT_BUILT test_ring_buffer_NOT_BUILT)
+endif()

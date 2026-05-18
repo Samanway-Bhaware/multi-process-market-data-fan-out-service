@@ -1,0 +1,5 @@
+if(EXISTS "/Users/samanway/Desktop/qrt/build/test_clock_resolution[1]_tests.cmake")
+  include("/Users/samanway/Desktop/qrt/build/test_clock_resolution[1]_tests.cmake")
+else()
+  add_test(test_clock_resolution_NOT_BUILT test_clock_resolution_NOT_BUILT)
+endif()

@@ -1,0 +1,5 @@
+if(EXISTS "/Users/samanway/Desktop/qrt/build/test_consistent_hash[1]_tests.cmake")
+  include("/Users/samanway/Desktop/qrt/build/test_consistent_hash[1]_tests.cmake")
+else()
+  add_test(test_consistent_hash_NOT_BUILT test_consistent_hash_NOT_BUILT)
+endif()

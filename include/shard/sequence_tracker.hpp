@@ -2,21 +2,27 @@
 // ─── Per-symbol sequence-number gap detector ─────────────────────────────────
 //
 // Binance diff-depth stream events carry [U, u] = [first_update_id, last_update_id].
-// Invariant: consecutive events must satisfy  U_next == u_prev + 1.
 //
-// State machine per symbol:
+// Consecutive-event invariant (SYNCED state):
+//   U_next == u_prev + 1
 //
-//   INIT         – waiting for the first snapshot to anchor sequence numbers.
-//   BUFFERING    – snapshot is in flight; buffer incoming diffs.
-//   SYNCED       – normal operation; verify U == expected.
-//   GAP_DETECTED – gap seen; request new snapshot (transition to BUFFERING).
+// ── Anchoring rule (exact, from Binance documentation) ───────────────────────
 //
-// Recovery procedure (mirrors Binance documentation):
-//   1. On gap or initial start: enter BUFFERING, request REST snapshot.
-//   2. Snapshot arrives with lastUpdateId = S.
-//   3. Discard buffered events where u <= S.
-//   4. Verify first kept event satisfies U <= S+1 <= u.
-//   5. Apply buffered events in order; transition to SYNCED.
+// After a REST snapshot with lastUpdateId = S:
+//
+//   Step 1.  Discard all buffered events where  u <= S.
+//   Step 2.  The first kept event must satisfy: U <= S+1  AND  u >= S+1
+//            i.e.  U <= S+1 <= u
+//            • U <= S+1 is checked explicitly (re-request snapshot if violated).
+//            • u >= S+1 is guaranteed implicitly by step 1 (we only kept u > S).
+//   Step 3.  Apply kept events in order; expected_next_ = S+1.
+//   Step 4.  For each subsequent event verify U == expected_next_.
+//
+// State machine:
+//   INIT         – waiting for first snapshot to anchor.
+//   BUFFERING    – snapshot is in flight; buffer all incoming diffs.
+//   SYNCED       – normal operation; verify U == expected_next_ per event.
+//   GAP_DETECTED – gap detected; transition back to BUFFERING, re-request.
 
 #include <cstdint>
 #include <vector>
@@ -96,20 +102,30 @@ public:
         uint64_t S = snap.last_update_id;
         expected_next_ = S + 1;
 
-        // Discard buffered events with u <= S
+        // ── Step 1: discard events with u <= S ───────────────────────────────
         auto it = buffer_.begin();
         while (it != buffer_.end() && it->last_update_id <= S) ++it;
 
-        // Validate first kept event
+        // ── Step 2: anchoring check U <= S+1 <= u ────────────────────────────
+        // u >= S+1 is already guaranteed by step 1 (we kept only u > S).
+        // We only need to verify U <= S+1 explicitly.
         if (it != buffer_.end()) {
-            if (it->first_update_id > S + 1) {
-                LOG_WARN("[%.*s] Gap after snapshot: expected U<=%lu got U=%lu; re-requesting",
+            const uint64_t anchor = S + 1;
+            if (it->first_update_id > anchor) {
+                // U > S+1: there is a gap between snapshot and first buffered
+                // event. Re-request snapshot with a higher lastUpdateId.
+                LOG_WARN("[%.*s] Anchoring failed: need U<=%lu but got U=%lu; "
+                         "re-requesting snapshot",
                          (int)SYMBOL_LEN, symbol_.data,
-                         (unsigned long)(S+1), (unsigned long)it->first_update_id);
+                         (unsigned long)anchor,
+                         (unsigned long)it->first_update_id);
                 buffer_.erase(buffer_.begin(), it);
                 enter_buffering();
                 return;
             }
+            // u >= S+1 sanity (guaranteed by step 1, assert in debug builds)
+            assert(it->last_update_id >= anchor &&
+                   "u < S+1 should have been discarded in step 1");
         }
 
         // Apply remaining buffered diffs in order
@@ -164,9 +180,12 @@ private:
                      (unsigned long)expected_next_,
                      (unsigned long)diff.first_update_id,
                      (unsigned long)gap_count_);
-            state_ = SyncState::GAP_DETECTED;
+            // Buffer the gapped event before transitioning, then request a
+            // snapshot.  We must NOT call enter_buffering() here because that
+            // clears buffer_, which would discard the event we just pushed.
             buffer_.push_back({diff.first_update_id, diff.last_update_id, diff});
-            enter_buffering();
+            state_ = SyncState::BUFFERING;
+            request_snapshot_(symbol_);
             return false;
         }
 

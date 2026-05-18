@@ -22,6 +22,7 @@
 
 #include "common/config.hpp"
 #include "common/types.hpp"
+#include "shm/shm_manager.hpp"
 #include "shm/ring_buffer.hpp"
 #include "hash/consistent_hash.hpp"
 #include "shard/sequence_tracker.hpp"
@@ -63,7 +64,7 @@ public:
 private:
     void run_feed_loop();
     void do_connect();
-    void on_message(std::string_view raw_json);
+    void on_message(std::string_view raw_json, uint64_t ingress_ts);
     bool parse_depth_update(std::string_view json, L2Diff& out);
     void route_to_shard(const L2Diff& diff);
 

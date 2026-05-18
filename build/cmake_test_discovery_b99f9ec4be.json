@@ -1,0 +1,42 @@
+{
+  "tests": 6,
+  "name": "AllTests",
+  "testsuites": [
+    {
+      "name": "ClockResolution",
+      "tests": 6,
+      "testsuite": [
+        {
+          "name": "MonotonicRawResolution",
+          "file": "\/Users\/samanway\/Desktop\/qrt\/tests\/test_clock_resolution.cpp",
+          "line": 40
+        },
+        {
+          "name": "RealtimeResolution",
+          "file": "\/Users\/samanway\/Desktop\/qrt\/tests\/test_clock_resolution.cpp",
+          "line": 58
+        },
+        {
+          "name": "MonotonicityNowNs",
+          "file": "\/Users\/samanway\/Desktop\/qrt\/tests\/test_clock_resolution.cpp",
+          "line": 69
+        },
+        {
+          "name": "WallNsResolution",
+          "file": "\/Users\/samanway\/Desktop\/qrt\/tests\/test_clock_resolution.cpp",
+          "line": 84
+        },
+        {
+          "name": "MacroTypes",
+          "file": "\/Users\/samanway\/Desktop\/qrt\/tests\/test_clock_resolution.cpp",
+          "line": 102
+        },
+        {
+          "name": "RingFloorMatchesClockRes",
+          "file": "\/Users\/samanway\/Desktop\/qrt\/tests\/test_clock_resolution.cpp",
+          "line": 126
+        }
+      ]
+    }
+  ]
+}

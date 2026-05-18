@@ -1,0 +1,5 @@
+if(EXISTS "/Users/samanway/Desktop/qrt/build/test_sequence_tracker[1]_tests.cmake")
+  include("/Users/samanway/Desktop/qrt/build/test_sequence_tracker[1]_tests.cmake")
+else()
+  add_test(test_sequence_tracker_NOT_BUILT test_sequence_tracker_NOT_BUILT)
+endif()

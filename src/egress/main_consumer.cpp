@@ -92,6 +92,12 @@ int main(int argc, char* argv[]) {
         RingBuffer                  ring;
         uint64_t                    cursor{0};
         uint32_t                    shard_id;
+        // Fragment reassembly state for oversized messages
+        std::vector<uint8_t>        frag_buf;
+        MsgType                     frag_type{MsgType::L2_DIFF};
+        uint8_t                     frag_total{0};
+        uint8_t                     frag_seen{0};
+        uint64_t                    frag_ingress_ts{0};
     };
 
     std::vector<ShardReader> readers;
@@ -128,32 +134,67 @@ int main(int argc, char* argv[]) {
 
     while (!g_shutdown.load()) {
         bool any = false;
-        uint64_t now = now_ns();
 
         for (auto& rd : readers) {
             for (int budget = 128; budget--; ) {
                 const RingSlot* slot = rd.ring.try_peek(rd.cursor);
                 if (!slot) break;
+                // t_egress stamped HERE – immediately after sequence-check passes,
+                // before any payload processing. See WIRE_FORMAT.md for definition.
+                MDFO_STAMP_EGRESS(t_egress);
                 any = true;
 
-                // Measure ingress-to-egress latency
-                uint64_t lat = now - slot->header.ingress_ts_ns;
-                latency.record(lat);
+                const auto& hdr = slot->header;
+                const uint8_t* payload = slot->payload;
 
-                // Decode the message
-                if (slot->header.type == MsgType::L2_DIFF) {
-                    L2Diff diff;
-                    std::memcpy(&diff, slot->payload, sizeof(L2Diff));
-                    // Here the consumer application processes the update.
-                    // For demonstration, suppress noisy output.
-                    (void)diff;
+                if (hdr.flags == 0) {
+                    // ── Single-slot message (common case) ────────────────────
+                    uint64_t lat = t_egress - hdr.ingress_ts_ns;
+                    latency.record(lat);
+
+                    if (hdr.type == MsgType::L2_DIFF) {
+                        L2Diff diff;
+                        std::memcpy(&diff, payload, sizeof(L2Diff));
+                        // Consumer application processes the update here.
+                        (void)diff;
+                    }
+                } else if (hdr.flags & MSG_FRAG_FIRST) {
+                    // ── First fragment of a multi-slot message ────────────────
+                    rd.frag_buf.clear();
+                    rd.frag_type       = hdr.type;
+                    rd.frag_total      = hdr.frag_count;
+                    rd.frag_seen       = 1;
+                    rd.frag_ingress_ts = hdr.ingress_ts_ns;
+                    rd.frag_buf.insert(rd.frag_buf.end(),
+                                       payload, payload + hdr.payload_bytes);
+                } else if (hdr.flags & (MSG_FRAG_CONT | MSG_FRAG_LAST)) {
+                    // ── Continuation / last fragment ──────────────────────────
+                    rd.frag_buf.insert(rd.frag_buf.end(),
+                                       payload, payload + hdr.payload_bytes);
+                    ++rd.frag_seen;
+
+                    if ((hdr.flags & MSG_FRAG_LAST) ||
+                        rd.frag_seen == rd.frag_total) {
+                        uint64_t lat = t_egress - rd.frag_ingress_ts;
+                        latency.record(lat);
+
+                        if (rd.frag_type == MsgType::L2_DIFF &&
+                            rd.frag_buf.size() >= sizeof(L2Diff)) {
+                            L2Diff diff;
+                            std::memcpy(&diff, rd.frag_buf.data(), sizeof(L2Diff));
+                            (void)diff;
+                        }
+                        rd.frag_buf.clear();
+                        rd.frag_seen  = 0;
+                        rd.frag_total = 0;
+                    }
                 }
 
                 rd.ring.commit_read(rd.cursor++);
                 ++msgs_consumed;
 
                 // Refill credits in batches
-                if (msgs_consumed % (uint64_t)cfg.consumers.refill_threshold == 0) {
+                if (msgs_consumed % static_cast<uint64_t>(cfg.consumers.refill_threshold) == 0) {
                     rd.ring.grant_credits(cfg.consumers.refill_threshold);
                 }
             }

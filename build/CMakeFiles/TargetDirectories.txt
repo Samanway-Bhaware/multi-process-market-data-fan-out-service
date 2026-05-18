@@ -1,0 +1,17 @@
+/Users/samanway/Desktop/qrt/build/CMakeFiles/mktdata_common.dir
+/Users/samanway/Desktop/qrt/build/CMakeFiles/ingress.dir
+/Users/samanway/Desktop/qrt/build/CMakeFiles/shard_worker.dir
+/Users/samanway/Desktop/qrt/build/CMakeFiles/consumer.dir
+/Users/samanway/Desktop/qrt/build/CMakeFiles/bench_throughput.dir
+/Users/samanway/Desktop/qrt/build/CMakeFiles/test_ring_buffer.dir
+/Users/samanway/Desktop/qrt/build/CMakeFiles/test_consistent_hash.dir
+/Users/samanway/Desktop/qrt/build/CMakeFiles/test_sequence_tracker.dir
+/Users/samanway/Desktop/qrt/build/CMakeFiles/test_binance_anchoring.dir
+/Users/samanway/Desktop/qrt/build/CMakeFiles/test_clock_resolution.dir
+/Users/samanway/Desktop/qrt/build/CMakeFiles/test.dir
+/Users/samanway/Desktop/qrt/build/CMakeFiles/edit_cache.dir
+/Users/samanway/Desktop/qrt/build/CMakeFiles/rebuild_cache.dir
+/Users/samanway/Desktop/qrt/build/CMakeFiles/list_install_components.dir
+/Users/samanway/Desktop/qrt/build/CMakeFiles/install.dir
+/Users/samanway/Desktop/qrt/build/CMakeFiles/install/local.dir
+/Users/samanway/Desktop/qrt/build/CMakeFiles/install/strip.dir

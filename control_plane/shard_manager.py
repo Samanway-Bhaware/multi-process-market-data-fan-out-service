@@ -85,7 +85,8 @@ class ShardProcess:
 class ShardManager:
     """Manages shard process lifecycle and issues control commands."""
 
-    SHM_NAME = "/dev/shm/mktdata_ctrl"
+    # POSIX SHM name (no filesystem path — opened via shm_open on macOS).
+    SHM_POSIX_NAME = "/mktdata_ctrl"
 
     def __init__(self, cfg: Config, config_path: str, binary_path: str):
         self.cfg = cfg
@@ -101,8 +102,21 @@ class ShardManager:
         if self._mm:
             return
         try:
-            self._fd = os.open(self.SHM_NAME, os.O_RDWR)
-            self._mm = mmap.mmap(self._fd, 0)
+            import sys
+            if sys.platform.startswith("linux"):
+                fd = os.open(f"/dev/shm{self.SHM_POSIX_NAME}", os.O_RDWR)
+            else:
+                # macOS: no /dev/shm filesystem; use shm_open().
+                import ctypes, ctypes.util
+                _libc = ctypes.CDLL(ctypes.util.find_library("c"), use_errno=True)
+                fd = _libc.shm_open(self.SHM_POSIX_NAME.encode(), os.O_RDWR, 0)
+                if fd < 0:
+                    err = ctypes.get_errno()
+                    raise OSError(err, os.strerror(err), self.SHM_POSIX_NAME)
+            self._fd = fd
+            # mmap(fd, 0) raises EINVAL on macOS — use fstat for the size.
+            size = os.fstat(fd).st_size
+            self._mm = mmap.mmap(fd, size)
         except OSError as exc:
             logger.error("Cannot open control SHM: %s", exc)
 

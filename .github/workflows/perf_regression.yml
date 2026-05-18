@@ -1,0 +1,211 @@
+name: Perf Regression
+
+# Runs on every push to main and on PRs targeting main.
+# Fails if the p99 ring-buffer latency or throughput regresses more than 20%
+# from the last green commit on main.
+#
+# Requirements:
+#   - A self-hosted runner labelled `bare-metal` (see PERFORMANCE.md for
+#     the required host tuning).
+#   - The runner has cmake, ninja, g++, Boost, OpenSSL, yaml-cpp, nlohmann_json,
+#     and GTest installed.
+#   - A "perf baseline" artifact from the last green main run is available;
+#     the job downloads it automatically via the GitHub Actions cache.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+concurrency:
+  group: perf-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  bench:
+    name: Benchmark (bare-metal)
+    runs-on: [self-hosted, bare-metal, linux, x64]
+    timeout-minutes: 30
+
+    env:
+      BUILD_DIR: ${{ github.workspace }}/build
+      RESULTS_DIR: ${{ github.workspace }}/benchmarks/results
+      # Regression threshold: fail if p99 worsens by more than this fraction.
+      P99_REGRESSION_THRESHOLD: "0.20"
+      # Minimum throughput must not drop below this fraction of baseline.
+      TPUT_REGRESSION_THRESHOLD: "0.20"
+
+    steps:
+      # ── Checkout ─────────────────────────────────────────────────────────────
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0   # need history for baseline lookup
+
+      # ── Restore build cache ──────────────────────────────────────────────────
+      - name: Restore build cache
+        uses: actions/cache@v4
+        with:
+          path: ${{ env.BUILD_DIR }}
+          key: build-${{ runner.os }}-${{ hashFiles('CMakeLists.txt', 'include/**', 'src/**') }}
+          restore-keys: |
+            build-${{ runner.os }}-
+
+      # ── Build bench_throughput ───────────────────────────────────────────────
+      - name: Configure
+        run: |
+          cmake -S . -B "$BUILD_DIR" \
+            -GNinja \
+            -DCMAKE_BUILD_TYPE=Release \
+            -Wno-dev
+
+      - name: Build bench_throughput
+        run: cmake --build "$BUILD_DIR" --target bench_throughput --parallel
+
+      # ── (Optional) Apply host tuning ────────────────────────────────────────
+      # Uncomment if the runner has sudo and is dedicated to benchmarking.
+      # - name: Tune host
+      #   run: sudo scripts/tune_host.sh --isolated-cpus 4-7
+
+      # ── Run benchmark suite ──────────────────────────────────────────────────
+      - name: Run benchmarks
+        run: |
+          chmod +x benchmarks/run_all.sh
+          BUILD_DIR="$BUILD_DIR" benchmarks/run_all.sh \
+            --iterations 5 \
+            --messages 5000000
+
+      # ── Download baseline from last green main run ───────────────────────────
+      - name: Download perf baseline
+        id: dl_baseline
+        uses: dawidd6/action-download-artifact@v6
+        with:
+          workflow: perf_regression.yml
+          branch: main
+          name: perf-baseline
+          path: benchmarks/baseline
+          # Don't fail if no prior baseline exists (first run).
+          if_no_artifact_found: warn
+        continue-on-error: true
+
+      # ── Check for regression ─────────────────────────────────────────────────
+      - name: Check regression
+        run: |
+          python3 - <<'PYEOF'
+          import json, os, sys
+
+          results_dir = os.environ["RESULTS_DIR"]
+          # Find the latest results.json
+          import glob
+          candidates = sorted(glob.glob(f"{results_dir}/*/results.json"))
+          if not candidates:
+              print("No results.json found – skipping regression check.")
+              sys.exit(0)
+          latest = json.load(open(candidates[-1]))
+
+          baseline_path = "benchmarks/baseline/results.json"
+          if not os.path.exists(baseline_path):
+              print("No baseline found (first run) – skipping regression check.")
+              sys.exit(0)
+          baseline = json.load(open(baseline_path))
+
+          threshold_p99  = float(os.environ["P99_REGRESSION_THRESHOLD"])
+          threshold_tput = float(os.environ["TPUT_REGRESSION_THRESHOLD"])
+
+          def check(metric, direction, threshold, label, unit):
+              """direction: 'lower_is_better' or 'higher_is_better'"""
+              cur  = latest["aggregate"].get(metric, {}).get("median")
+              base = baseline["aggregate"].get(metric, {}).get("median")
+              if cur is None or base is None:
+                  print(f"  SKIP  {label}: missing data (cur={cur}, base={base})")
+                  return True
+              if direction == "lower_is_better":
+                  delta = (cur - base) / base  # positive = regression
+                  ok = delta <= threshold
+                  sign = "+" if delta > 0 else ""
+                  print(f"  {'PASS' if ok else 'FAIL'}  {label}: {cur:.1f} {unit} "
+                        f"(baseline {base:.1f}, {sign}{delta*100:.1f}%)")
+              else:
+                  delta = (base - cur) / base  # positive = regression
+                  ok = delta <= threshold
+                  sign = "+" if delta > 0 else ""
+                  print(f"  {'PASS' if ok else 'FAIL'}  {label}: {cur:.2f} {unit} "
+                        f"(baseline {base:.2f}, -{delta*100:.1f}%)")
+              return ok
+
+          print("Regression check (threshold: ±20%):")
+          results = [
+              check("spsc_p99_us",      "lower_is_better",   threshold_p99,  "SPSC p99 latency",  "µs"),
+              check("spsc_p999_us",     "lower_is_better",   threshold_p99,  "SPSC p999 latency", "µs"),
+              check("spsc_tput_Mmps",   "higher_is_better",  threshold_tput, "SPSC throughput",   "M msg/s"),
+              check("fanout_tput_Mmps", "higher_is_better",  threshold_tput, "Fan-out throughput","M msg/s"),
+          ]
+
+          if not all(results):
+              print("\nREGRESSION DETECTED – see above for details.")
+              sys.exit(1)
+          print("\nAll checks passed.")
+          PYEOF
+
+      # ── Upload results as artifact ───────────────────────────────────────────
+      - name: Upload perf results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: perf-results-${{ github.sha }}
+          path: |
+            benchmarks/results/latest/results.json
+            benchmarks/results/latest/host_meta.json
+            benchmarks/results/latest/raw_*.txt
+          retention-days: 90
+
+      # ── Update baseline artifact (main branch only) ──────────────────────────
+      # On a green main run, publish the current results as the new baseline so
+      # subsequent PRs compare against it.
+      - name: Update perf baseline
+        if: success() && github.ref == 'refs/heads/main'
+        uses: actions/upload-artifact@v4
+        with:
+          name: perf-baseline
+          path: benchmarks/results/latest/results.json
+          retention-days: 365
+          overwrite: true
+
+      # ── Annotate PR with summary ─────────────────────────────────────────────
+      - name: Post summary
+        if: always()
+        run: |
+          RESULTS="benchmarks/results/latest/results.json"
+          [[ -f "${RESULTS}" ]] || exit 0
+          python3 - <<'PYEOF'
+          import json, os
+
+          r = json.load(open("benchmarks/results/latest/results.json"))
+          a = r["aggregate"]
+
+          def m(key, unit, fmt=".1f"):
+              d = a.get(key, {})
+              med = d.get("median", "?")
+              mx  = d.get("max",    "?")
+              if isinstance(med, float): med = format(med, fmt)
+              if isinstance(mx,  float): mx  = format(mx,  fmt)
+              return f"{med} {unit} (max {mx})"
+
+          summary = f"""## Perf Benchmark Results
+
+          | Metric | Value |
+          |--------|-------|
+          | SPSC throughput | {m("spsc_tput_Mmps", "M msg/s")} |
+          | SPSC p50 latency | {m("spsc_p50_us", "µs", ".0f")} |
+          | SPSC p99 latency | {m("spsc_p99_us", "µs", ".0f")} |
+          | SPSC p999 latency | {m("spsc_p999_us", "µs", ".0f")} |
+          | 8-shard fan-out | {m("fanout_tput_Mmps", "M msg/s")} |
+          | HRW hash | {m("hash_ns_per_op", "ns/op")} |
+
+          *Median across {r.get("n_warm_iterations", "?")} warm iterations.*
+          """
+
+          with open(os.environ.get("GITHUB_STEP_SUMMARY", "/dev/stdout"), "a") as f:
+              f.write(summary)
+          PYEOF

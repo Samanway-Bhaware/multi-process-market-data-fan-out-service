@@ -1,0 +1,37 @@
+{
+  "tests": 5,
+  "name": "AllTests",
+  "testsuites": [
+    {
+      "name": "ConsistentHash",
+      "tests": 5,
+      "testsuite": [
+        {
+          "name": "HRWDeterministic",
+          "file": "\/Users\/samanway\/Desktop\/qrt\/tests\/test_consistent_hash.cpp",
+          "line": 10
+        },
+        {
+          "name": "HRWDistribution",
+          "file": "\/Users\/samanway\/Desktop\/qrt\/tests\/test_consistent_hash.cpp",
+          "line": 20
+        },
+        {
+          "name": "HRWMinimalDisruption",
+          "file": "\/Users\/samanway\/Desktop\/qrt\/tests\/test_consistent_hash.cpp",
+          "line": 40
+        },
+        {
+          "name": "VNodeRingLookup",
+          "file": "\/Users\/samanway\/Desktop\/qrt\/tests\/test_consistent_hash.cpp",
+          "line": 59
+        },
+        {
+          "name": "VNodeRingRemoveShard",
+          "file": "\/Users\/samanway\/Desktop\/qrt\/tests\/test_consistent_hash.cpp",
+          "line": 71
+        }
+      ]
+    }
+  ]
+}

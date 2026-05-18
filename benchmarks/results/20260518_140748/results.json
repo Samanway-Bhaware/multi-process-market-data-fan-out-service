@@ -1,0 +1,159 @@
+{
+  "n_iterations": 5,
+  "n_warm_iterations": 4,
+  "n_messages": null,
+  "per_iteration": [
+    {
+      "spsc_tput_Mmps": 4.4,
+      "spsc_p50_us": 0,
+      "spsc_p99_us": 18227,
+      "spsc_p999_us": 19605,
+      "spsc_mean_us": 1977.61,
+      "fanout_written": 10000000,
+      "fanout_tput_Mmps": 2.33,
+      "hash_Mps": 2010.0,
+      "hash_ns_per_op": 0.5
+    },
+    {
+      "spsc_tput_Mmps": 4.24,
+      "spsc_p50_us": 0,
+      "spsc_p99_us": 12401,
+      "spsc_p999_us": 15867,
+      "spsc_mean_us": 1870.35,
+      "fanout_written": 10000000,
+      "fanout_tput_Mmps": 2.36,
+      "hash_Mps": 3164.0,
+      "hash_ns_per_op": 0.3
+    },
+    {
+      "spsc_tput_Mmps": 4.33,
+      "spsc_p50_us": 0,
+      "spsc_p99_us": 15682,
+      "spsc_p999_us": 20577,
+      "spsc_mean_us": 2272.46,
+      "fanout_written": 10000000,
+      "fanout_tput_Mmps": 2.3,
+      "hash_Mps": 3202.0,
+      "hash_ns_per_op": 0.3
+    },
+    {
+      "spsc_tput_Mmps": 4.51,
+      "spsc_p50_us": 0,
+      "spsc_p99_us": 13104,
+      "spsc_p999_us": 16258,
+      "spsc_mean_us": 1709.77,
+      "fanout_written": 10000000,
+      "fanout_tput_Mmps": 2.36,
+      "hash_Mps": 3203.0,
+      "hash_ns_per_op": 0.3
+    },
+    {
+      "spsc_tput_Mmps": 4.61,
+      "spsc_p50_us": 0,
+      "spsc_p99_us": 12322,
+      "spsc_p999_us": 15266,
+      "spsc_mean_us": 1406.13,
+      "fanout_written": 10000000,
+      "fanout_tput_Mmps": 2.24,
+      "hash_Mps": 3200.0,
+      "hash_ns_per_op": 0.3
+    }
+  ],
+  "aggregate": {
+    "spsc_tput_Mmps": {
+      "median": 4.42,
+      "max": 4.61,
+      "min": 4.24,
+      "all": [
+        4.24,
+        4.33,
+        4.51,
+        4.61
+      ]
+    },
+    "spsc_p50_us": {
+      "median": 0.0,
+      "max": 0,
+      "min": 0,
+      "all": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "spsc_p99_us": {
+      "median": 12752.5,
+      "max": 15682,
+      "min": 12322,
+      "all": [
+        12401,
+        15682,
+        13104,
+        12322
+      ]
+    },
+    "spsc_p999_us": {
+      "median": 16062.5,
+      "max": 20577,
+      "min": 15266,
+      "all": [
+        15867,
+        20577,
+        16258,
+        15266
+      ]
+    },
+    "spsc_mean_us": {
+      "median": 1790.06,
+      "max": 2272.46,
+      "min": 1406.13,
+      "all": [
+        1870.35,
+        2272.46,
+        1709.77,
+        1406.13
+      ]
+    },
+    "fanout_tput_Mmps": {
+      "median": 2.33,
+      "max": 2.36,
+      "min": 2.24,
+      "all": [
+        2.36,
+        2.3,
+        2.36,
+        2.24
+      ]
+    },
+    "hash_Mps": {
+      "median": 3201.0,
+      "max": 3203.0,
+      "min": 3164.0,
+      "all": [
+        3164.0,
+        3202.0,
+        3203.0,
+        3200.0
+      ]
+    },
+    "hash_ns_per_op": {
+      "median": 0.3,
+      "max": 0.3,
+      "min": 0.3,
+      "all": [
+        0.3,
+        0.3,
+        0.3,
+        0.3
+      ]
+    }
+  },
+  "raw_files": [
+    "/Users/samanway/Desktop/qrt/benchmarks/results/20260518_140748/raw_iter1.txt",
+    "/Users/samanway/Desktop/qrt/benchmarks/results/20260518_140748/raw_iter2.txt",
+    "/Users/samanway/Desktop/qrt/benchmarks/results/20260518_140748/raw_iter3.txt",
+    "/Users/samanway/Desktop/qrt/benchmarks/results/20260518_140748/raw_iter4.txt",
+    "/Users/samanway/Desktop/qrt/benchmarks/results/20260518_140748/raw_iter5.txt"
+  ]
+}

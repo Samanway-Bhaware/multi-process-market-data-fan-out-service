@@ -106,11 +106,12 @@ struct alignas(CACHE_LINE) ControlBlockHeader {
     uint32_t num_shards;
     uint32_t num_symbols;
     uint64_t start_time_ns;     // when the cluster was started
-    char     _pad[CACHE_LINE - 3*4 - 8];
+    char     _pad[CACHE_LINE - 4*4 - 8];
 };
 static_assert(sizeof(ControlBlockHeader) == CACHE_LINE);
 
-static constexpr uint32_t CTRL_MAGIC = 0xDEADC0DE;
+static constexpr uint32_t CTRL_MAGIC            = 0xDEADC0DE;
+static constexpr uint32_t CTRL_PROTOCOL_VERSION = 2;
 
 // ─── Full layout ─────────────────────────────────────────────────────────────
 struct ControlBlock {
@@ -123,7 +124,7 @@ struct ControlBlock {
     void init(uint32_t num_shards, uint32_t num_symbols) noexcept {
         std::memset(this, 0, sizeof(*this));
         header.magic       = CTRL_MAGIC;
-        header.version     = 1;
+        header.version     = CTRL_PROTOCOL_VERSION;
         header.num_shards  = num_shards;
         header.num_symbols = num_symbols;
         header.start_time_ns = wall_ns();

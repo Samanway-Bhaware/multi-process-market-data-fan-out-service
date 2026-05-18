@@ -24,7 +24,7 @@ struct TestMsg {
     uint64_t seq;
     uint32_t shard_id;
     uint32_t _pad;
-    char     payload[SLOT_DATA_SIZE - 8];
+    char     payload[SLOT_DATA_SIZE - 16];
 };
 static_assert(sizeof(TestMsg) <= SLOT_DATA_SIZE);
 

@@ -97,3 +97,32 @@ inline void spin_hint() noexcept {
 }
 
 } // namespace mktdata
+
+// ─── Timestamp macros ─────────────────────────────────────────────────────────
+//
+// MDFO_STAMP_INGRESS(var)
+//   Declares uint64_t `var` and captures the current wall-clock nanoseconds.
+//   Must be placed immediately after the WebSocket ws.read() call returns,
+//   before any JSON parsing.  The value is written into MsgHeader.ingress_ts_ns
+//   and L2Diff.ingress_ts_ns so it travels with the message through the ring.
+//   Uses wall_ns() (CLOCK_REALTIME) so the timestamp can be compared against
+//   exchange timestamps (which are also wall-clock).
+//
+// MDFO_STAMP_EGRESS(var)
+//   Declares uint64_t `var` and captures wall_ns() (CLOCK_REALTIME).
+//   Must be placed immediately after RingBuffer::try_peek() returns a non-null
+//   pointer – i.e., the moment the sequence-check passes and the slot is
+//   visible to this consumer.
+//   Latency = t_egress - slot->header.ingress_ts_ns
+//   Both macros use CLOCK_REALTIME so the subtraction yields a valid interval
+//   on any single host.  (CLOCK_MONOTONIC has a different epoch — boot time —
+//   and cannot be directly subtracted from a CLOCK_REALTIME value.)
+//   See WIRE_FORMAT.md for the precise definition.
+//
+// Both macros are side-effect-free except for the variable declaration.
+
+#define MDFO_STAMP_INGRESS(var) \
+    uint64_t var = ::mktdata::wall_ns()
+
+#define MDFO_STAMP_EGRESS(var) \
+    uint64_t var = ::mktdata::wall_ns()

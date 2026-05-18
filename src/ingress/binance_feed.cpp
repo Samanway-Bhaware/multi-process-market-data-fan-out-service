@@ -65,7 +65,7 @@ BinanceFeed::BinanceFeed(const Config& cfg)
         seg->mlock_pages();
         RingBuffer ring = RingBuffer::create(seg->ptr(), cfg_.shards.ring_capacity,
                                               cfg_.consumers.initial_credits);
-        shard_writers_.push_back({std::move(seg), std::move(ring), i});
+        shard_writers_.push_back(ShardWriter{std::move(seg), std::move(ring), i});
     }
 
     // Create per-symbol sequence trackers
@@ -158,9 +158,13 @@ void BinanceFeed::do_connect() {
 
     while (!stop_requested_.load()) {
         ws.read(buf);
+        // t_ingress is stamped HERE – immediately after the blocking read
+        // returns, before any parsing.  This is the definition of t_ingress
+        // described in WIRE_FORMAT.md.
+        MDFO_STAMP_INGRESS(t_ingress);
         std::string_view msg{static_cast<const char*>(buf.data().data()),
                              buf.data().size()};
-        on_message(msg);
+        on_message(msg, t_ingress);
         buf.consume(buf.size());
     }
 
@@ -169,11 +173,11 @@ void BinanceFeed::do_connect() {
 }
 
 // ─── Message dispatch ─────────────────────────────────────────────────────────
-void BinanceFeed::on_message(std::string_view raw_json) {
+void BinanceFeed::on_message(std::string_view raw_json, uint64_t ingress_ts) {
     ++stats_.msgs_received;
 
     L2Diff diff{};
-    diff.recv_ts_ns = wall_ns();
+    diff.ingress_ts_ns = ingress_ts;  // set before parse; not overwritten afterwards
 
     if (!parse_depth_update(raw_json, diff)) return;
 
@@ -248,10 +252,12 @@ void BinanceFeed::write_to_shard(uint32_t shard_id, const L2Diff& diff, MsgType 
                   shard_id, (int)SYMBOL_LEN, diff.symbol.data);
         return;
     }
-    slot->header.type         = type;
-    slot->header.shard_id     = static_cast<uint8_t>(shard_id);
+    slot->header.type          = type;
+    slot->header.shard_id      = static_cast<uint8_t>(shard_id);
+    slot->header.flags         = 0;
+    slot->header.frag_count    = 1;
     slot->header.payload_bytes = sizeof(L2Diff);
-    slot->header.ingress_ts_ns = now_ns();
+    slot->header.ingress_ts_ns = diff.ingress_ts_ns;  // preserve t_ingress from WebSocket recv
     std::memcpy(slot->payload, &diff, sizeof(L2Diff));
     writer.ring.commit_write(slot);
 }
@@ -302,7 +308,7 @@ void BinanceFeed::fetch_and_apply_snapshot(const Symbol& sym) {
         Snapshot snap{};
         snap.symbol          = sym;
         snap.last_update_id  = doc.value("lastUpdateId", uint64_t(0));
-        snap.recv_ts_ns      = wall_ns();
+        snap.ingress_ts_ns   = wall_ns();  // REST response receipt time
 
         snap.num_bids = 0;
         for (const auto& lvl : doc.value("bids", json::array())) {
@@ -339,7 +345,7 @@ void BinanceFeed::fetch_and_apply_snapshot(const Symbol& sym) {
         L2Diff snap_as_diff{};
         snap_as_diff.symbol           = sym;
         snap_as_diff.last_update_id   = snap.last_update_id;
-        snap_as_diff.recv_ts_ns       = snap.recv_ts_ns;
+        snap_as_diff.ingress_ts_ns    = snap.ingress_ts_ns;
         snap_as_diff.num_bids         = snap.num_bids;
         snap_as_diff.num_asks         = snap.num_asks;
         std::memcpy(snap_as_diff.bids, snap.bids, sizeof(PriceLevel) * snap.num_bids);

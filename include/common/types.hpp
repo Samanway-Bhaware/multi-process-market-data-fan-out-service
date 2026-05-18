@@ -48,63 +48,86 @@ static_assert(sizeof(PriceLevel) == 16);
 
 // ─── Message types ────────────────────────────────────────────────────────────
 enum class MsgType : uint8_t {
-    L2_DIFF    = 1,   // incremental L2 diff from Binance @depth
-    SNAPSHOT   = 2,   // full order-book snapshot
-    HEARTBEAT  = 3,   // keep-alive from shard
-    CONTROL    = 4,   // control-plane command
+    L2_DIFF      = 1,   // incremental L2 diff from Binance @depth
+    SNAPSHOT     = 2,   // full order-book snapshot
+    HEARTBEAT    = 3,   // keep-alive from shard
+    CONTROL      = 4,   // control-plane command
+    CONTINUATION = 5,   // continuation fragment of an oversized message (see MSG_FLAG_*)
 };
+
+// ─── MsgHeader fragment flags ─────────────────────────────────────────────────
+// Single-slot messages: flags = 0, frag_count = 1.
+// Multi-slot messages use these flags on the MsgHeader.flags byte:
+//   First slot:        MSG_FRAG_FIRST  (type = original MsgType)
+//   Middle slot(s):    MSG_FRAG_CONT   (type = CONTINUATION)
+//   Last slot:         MSG_FRAG_LAST   (type = CONTINUATION)
+// frag_count is set identically on all slots so any slot can report total count.
+static constexpr uint8_t MSG_FRAG_FIRST = 0x01;
+static constexpr uint8_t MSG_FRAG_CONT  = 0x02;
+static constexpr uint8_t MSG_FRAG_LAST  = 0x04;
 
 // ─── Conflation policy per symbol ────────────────────────────────────────────
 enum class ConflationPolicy : uint8_t {
-    FULL_L2      = 0,   // deliver all depth levels as-is
-    TOP_OF_BOOK  = 1,   // conflate to best bid/ask only
+    FULL_L2      = 0,   // deliver all depth levels as-is; no post-admission drop
+    TOP_OF_BOOK  = 1,   // deliver best bid/ask only; sub-top levels are intentionally
+                        // conflated (lossy below the top level by design)
 };
 
 // ─── L2 diff message (Binance depthUpdate event) ─────────────────────────────
 // Fits entirely in a ring-buffer slot; no heap alloc on hot path.
 struct alignas(8) L2Diff {
-    Symbol   symbol;
-    uint64_t exchange_ts_ns;      // E (event time from Binance, ms → ns)
-    uint64_t recv_ts_ns;          // wall-clock at ingress receive
-    uint64_t first_update_id;     // U
-    uint64_t last_update_id;      // u
-    uint8_t  num_bids;
-    uint8_t  num_asks;
-    uint8_t  _pad[6];
-    PriceLevel bids[MAX_LEVELS];  // qty == 0 means removal
-    PriceLevel asks[MAX_LEVELS];
+    Symbol   symbol;              // 16
+    uint64_t exchange_ts_ns;      //  8  E (event time from Binance, ms → ns)
+    uint64_t ingress_ts_ns;       //  8  t_ingress: wall-clock stamped at WebSocket recv
+                                  //     before JSON parse. See MDFO_STAMP_INGRESS().
+    uint64_t first_update_id;     //  8  U
+    uint64_t last_update_id;      //  8  u
+    uint8_t  num_bids;            //  1
+    uint8_t  num_asks;            //  1
+    uint8_t  _pad[6];             //  6
+    PriceLevel bids[MAX_LEVELS];  // 320  qty == 0 means removal
+    PriceLevel asks[MAX_LEVELS];  // 320
 };
-// sizeof(L2Diff) = 16 + 8+8+8+8 + 1+1+6 + 20*16*2 = 56 + 8 + 640 = 704 bytes
+// sizeof = 16 + (8+8+8+8) + (1+1+6) + (20*16 + 20*16) = 56 + 640 = 696
 
-static_assert(sizeof(L2Diff) == 704,
-    "L2Diff size changed – update ring-buffer slot sizing");
+static_assert(sizeof(L2Diff) == 696,
+    "L2Diff size changed – update SLOT_DATA_SIZE and WIRE_FORMAT.md");
 
 // ─── Snapshot message (from REST /api/v3/depth) ──────────────────────────────
+// Padded with two reserved uint64s so its data section aligns exactly with
+// L2Diff's, allowing both to be stored in the same SLOT_DATA_SIZE payload area.
 struct alignas(8) Snapshot {
-    Symbol   symbol;
-    uint64_t last_update_id;   // snapshot valid up to this update ID
-    uint64_t recv_ts_ns;
-    uint8_t  num_bids;
-    uint8_t  num_asks;
-    uint8_t  _pad[6];
-    PriceLevel bids[MAX_LEVELS];
-    PriceLevel asks[MAX_LEVELS];
+    Symbol   symbol;              // 16
+    uint64_t last_update_id;      //  8  snapshot valid up to this update ID
+    uint64_t ingress_ts_ns;       //  8  t_ingress at snapshot receipt
+    uint64_t _hdr_reserved[2];    // 16  padding to match L2Diff header size
+    uint8_t  num_bids;            //  1
+    uint8_t  num_asks;            //  1
+    uint8_t  _pad[6];             //  6
+    PriceLevel bids[MAX_LEVELS];  // 320
+    PriceLevel asks[MAX_LEVELS];  // 320
 };
-static_assert(sizeof(Snapshot) == sizeof(L2Diff));  // same slot fits both
+// sizeof = 16 + (8+8+16) + (1+1+6) + 640 = 696
+static_assert(sizeof(Snapshot) == sizeof(L2Diff),
+    "Snapshot must equal sizeof(L2Diff) so both fit in SLOT_DATA_SIZE");
 
 // ─── Generic message envelope written into each ring-buffer slot ──────────────
 // Total hot-path message: MsgHeader + max(sizeof(L2Diff), sizeof(Snapshot))
+//
+// Wire-format layout: see WIRE_FORMAT.md
 struct alignas(8) MsgHeader {
     MsgType  type;
     uint8_t  shard_id;
-    uint16_t _reserved;
-    uint32_t payload_bytes;
-    uint64_t ingress_ts_ns;   // timestamp stamped at first touch in ingress
+    uint8_t  flags;         // MSG_FRAG_* bits; 0 for single-slot messages
+    uint8_t  frag_count;    // total number of slots in this message chain (1 for singles)
+    uint32_t payload_bytes; // bytes in THIS slot's payload[] area
+    uint64_t ingress_ts_ns; // t_ingress: copied from L2Diff.ingress_ts_ns;
+                            // stamped by MDFO_STAMP_INGRESS() at WebSocket recv.
 };
 static_assert(sizeof(MsgHeader) == 16);
 
 // ─── Ring-buffer slot (power-of-2 aligned) ───────────────────────────────────
-// Designed so that a single slot fits on 12 cache lines (768 bytes):
+// A single slot spans 12 cache lines (768 bytes):
 //   8  (sequence) + 16 (header) + 704 (payload) = 728 → pad to 768
 static constexpr size_t SLOT_DATA_SIZE = sizeof(L2Diff);       // 704
 static constexpr size_t SLOT_RAW_SIZE  = 8 + sizeof(MsgHeader) + SLOT_DATA_SIZE; // 728

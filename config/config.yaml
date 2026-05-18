@@ -34,6 +34,8 @@ consumers:
   max_count: 16
   initial_credits: 8192      # initial per-consumer credit budget
   refill_threshold: 4096     # consumer batch-refills at this watermark
+  backpressure_policy: BLOCK # BLOCK | DROP_OLDEST | DROP_NEWEST
+  bp_timeout_ms: 100         # BLOCK policy: drop and log after this many ms
 
 # Per-symbol conflation overrides.
 # Default is FULL_L2 (all 20 bid/ask levels).

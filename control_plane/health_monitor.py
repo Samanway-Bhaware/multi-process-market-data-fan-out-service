@@ -83,10 +83,23 @@ class HealthMonitor:
 
     def open(self) -> None:
         """Open and map the control-block SHM segment."""
-        import sysv_ipc  # noqa: F401 – only for Linux; use mmap directly
-        fd = os.open(f"/dev/shm{self.SHM_NAME}", os.O_RDONLY)
+        import sys
+        if sys.platform.startswith("linux"):
+            fd = os.open(f"/dev/shm{self.SHM_NAME}", os.O_RDONLY)
+        else:
+            # macOS: POSIX SHM has no /dev/shm filesystem; must use shm_open().
+            import ctypes, ctypes.util
+            _libc = ctypes.CDLL(ctypes.util.find_library("c"), use_errno=True)
+            fd = _libc.shm_open(self.SHM_NAME.encode(), os.O_RDONLY, 0)
+            if fd < 0:
+                err = ctypes.get_errno()
+                raise OSError(err, os.strerror(err), self.SHM_NAME)
         self._fd = fd
-        self._mm = mmap.mmap(fd, 0, access=mmap.ACCESS_READ)
+        # mmap(fd, 0) — "map the whole segment" — works on Linux but raises
+        # EINVAL on macOS because the kernel doesn't infer the length for POSIX
+        # SHM file descriptors.  Use fstat to get the actual segment size.
+        size = os.fstat(fd).st_size
+        self._mm = mmap.mmap(fd, size, access=mmap.ACCESS_READ)
         # Validate magic
         magic = struct.unpack_from("<I", self._mm, 0)[0]
         if magic != CTRL_MAGIC:

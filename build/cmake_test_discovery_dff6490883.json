@@ -1,0 +1,32 @@
+{
+  "tests": 4,
+  "name": "AllTests",
+  "testsuites": [
+    {
+      "name": "RingBuffer",
+      "tests": 4,
+      "testsuite": [
+        {
+          "name": "SingleThreadedPushPop",
+          "file": "\/Users\/samanway\/Desktop\/qrt\/tests\/test_ring_buffer.cpp",
+          "line": 32
+        },
+        {
+          "name": "SPSCThroughput",
+          "file": "\/Users\/samanway\/Desktop\/qrt\/tests\/test_ring_buffer.cpp",
+          "line": 71
+        },
+        {
+          "name": "CreditFlowControl",
+          "file": "\/Users\/samanway\/Desktop\/qrt\/tests\/test_ring_buffer.cpp",
+          "line": 119
+        },
+        {
+          "name": "WrapAround",
+          "file": "\/Users\/samanway\/Desktop\/qrt\/tests\/test_ring_buffer.cpp",
+          "line": 158
+        }
+      ]
+    }
+  ]
+}

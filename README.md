@@ -2,7 +2,11 @@
 
 A multi-process market-data fan-out service that ingests live Binance L2 feeds,
 partitions updates by symbol with consistent hashing across N worker shards, and
-delivers ordered streams to downstream consumers with at-least-once semantics.
+delivers per-symbol-ordered streams to downstream consumers.
+
+**Delivery guarantee:** per-symbol-ordered delivery; under `FULL_L2`, no
+post-admission update is silently dropped; under `TOP_OF_BOOK`, conflation is
+intentionally lossy below the top level.
 
 **Hot path in C++** with shared-memory ring buffers between processes (zero-copy).
 **Python control plane** for shard placement, health checks, and rebalancing.
@@ -46,7 +50,8 @@ Binance WS ──► [Ingress Process]
 - **Lock-free SPSC**: single producer (ingress or shard), single consumer per ring.
 - **Cache-line isolation**: producer cursor and consumer cursor on separate cache lines to prevent false sharing.
 - **Slot sequence protocol**: each slot carries an atomic `sequence` field acting as a visibility gate — no CAS on the write path, just a release store after payload is ready.
-- **Slot stride = 768 bytes** (12 × 64-byte cache lines): fits `MsgHeader` (16B) + `L2Diff` (704B) with 48B padding.
+- **Slot stride = 768 bytes** (12 × 64-byte cache lines): fits `MsgHeader` (16B) + `L2Diff` (696B) with 56B padding.
+- **Oversized messages** (> 696B payload) are split into continuation slots using `MSG_FRAG_FIRST / MSG_FRAG_CONT / MSG_FRAG_LAST` flags; the consumer reassembles before dispatch. See `WIRE_FORMAT.md`.
 
 ### Consistent Hashing
 
@@ -73,13 +78,21 @@ State machine per symbol:
 - Events buffered during snapshot fetch are applied in order after anchoring.
 - Snapshot fetch is dispatched to a detached thread to avoid blocking the feed loop.
 
-### Credit-Based Flow Control
+### Credit-Based Flow Control and Backpressure
 
 - Each consumer ring has an `atomic<int64_t> credits` field in its control block.
 - Initialized to `initial_credits` (default 8192).
 - Producer decrements on each write; checks `credits > 0` before claiming a slot.
 - Consumer increments on each read (batch refill at `refill_threshold`).
 - Per-symbol conflation (FULL_L2 vs TOP_OF_BOOK) reduces credit consumption for high-volatility symbols.
+
+**Backpressure policies** (configured via `consumers.backpressure_policy`):
+
+| Policy | Behaviour |
+|---|---|
+| `BLOCK` (default) | Producer spins until a slot is free; drops and logs after `bp_timeout_ms` |
+| `DROP_NEWEST` | Immediately discards the incoming update if the ring is full |
+| `DROP_OLDEST` | Evicts the oldest unread slot (consumer cursor auto-advances on next read) |
 
 ---
 
@@ -118,11 +131,13 @@ State machine per symbol:
 │   ├── recovery.py             # Snapshot recovery coordination
 │   └── config.py               # Config loader
 ├── tests/
-│   ├── test_ring_buffer.cpp    # Ring buffer unit tests
+│   ├── test_ring_buffer.cpp        # Ring buffer unit tests
 │   ├── test_consistent_hash.cpp
 │   ├── test_sequence_tracker.cpp
+│   ├── test_binance_anchoring.cpp  # Canonical Binance anchoring-rule replay
 │   └── chaos/
-│       └── chaos_test.py       # Chaos test: random shard kills + recovery
+│       └── chaos_test.py           # Chaos test: random shard kills + recovery
+├── WIRE_FORMAT.md              # MsgHeader layout, t_ingress/t_egress definitions
 ├── benchmarks/
 │   └── bench_throughput.cpp    # SPSC + fan-out + hash throughput
 ├── config/
@@ -243,6 +258,8 @@ python tests/chaos/chaos_test.py config/config.yaml \
 | `shards.pin_cpus` | false | Pin each shard to a dedicated CPU core (Linux) |
 | `consumers.max_count` | 16 | Max downstream consumers per shard |
 | `consumers.initial_credits` | 8192 | Initial credit budget per consumer |
+| `consumers.backpressure_policy` | BLOCK | BLOCK / DROP_OLDEST / DROP_NEWEST |
+| `consumers.bp_timeout_ms` | 100 | BLOCK policy spin timeout before drop |
 | `conflation.default` | FULL_L2 | Default conflation policy |
 | `conflation.<SYMBOL>` | – | Per-symbol override (FULL_L2 / TOP_OF_BOOK) |
 | `health.dead_threshold_ms` | 1000 | Heartbeat timeout before shard declared dead |
@@ -265,10 +282,18 @@ sequence rather than a shared cursor, which eliminates the false-sharing
 hot-spot that a naive head/tail design creates when producer and consumer run
 on different NUMA nodes.
 
-### At-least-once delivery guarantee
+### Delivery guarantee
 
-The combination of (a) ring-buffer back-pressure preventing overwrites,
-(b) sequence-number gap detection triggering snapshot re-fetch, and
-(c) re-application of buffered diffs after snapshot anchoring ensures that
-**no update is silently dropped** and **per-symbol ordering is preserved**
-across shard restarts.  The chaos test verifies this across 12-hour runs.
+**Per-symbol-ordered delivery**: updates for a given symbol are always delivered
+in `last_update_id` order; gaps trigger snapshot re-fetch and buffer replay.
+
+**Under `FULL_L2`**: no post-admission update is silently dropped.
+Ring-buffer back-pressure (BLOCK or DROP_OLDEST policy) prevents overwrites;
+sequence-number gap detection triggers snapshot re-fetch; buffered diffs are
+re-applied in order after snapshot anchoring.
+
+**Under `TOP_OF_BOOK`**: conflation is intentionally lossy below the top level.
+Only the best bid/ask is delivered; depth-2+ changes are merged away.
+
+The chaos test verifies the ordering guarantee across 12-hour runs with
+random shard kills every 10 seconds.

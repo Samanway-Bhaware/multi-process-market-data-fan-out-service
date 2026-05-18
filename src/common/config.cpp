@@ -48,9 +48,16 @@ Config Config::load(const std::string& path) {
 
     // ── consumers ─────────────────────────────────────────────────────────────
     if (auto n = root["consumers"]) {
-        if (n["max_count"])       cfg.consumers.max_count       = n["max_count"].as<uint32_t>();
-        if (n["initial_credits"]) cfg.consumers.initial_credits = n["initial_credits"].as<int64_t>();
-        if (n["refill_threshold"])cfg.consumers.refill_threshold= n["refill_threshold"].as<int64_t>();
+        if (n["max_count"])        cfg.consumers.max_count        = n["max_count"].as<uint32_t>();
+        if (n["initial_credits"])  cfg.consumers.initial_credits  = n["initial_credits"].as<int64_t>();
+        if (n["refill_threshold"]) cfg.consumers.refill_threshold = n["refill_threshold"].as<int64_t>();
+        if (n["bp_timeout_ms"])    cfg.consumers.bp_timeout_ms    = n["bp_timeout_ms"].as<int>();
+        if (n["backpressure_policy"]) {
+            std::string pol = n["backpressure_policy"].as<std::string>();
+            if      (pol == "DROP_NEWEST") cfg.consumers.backpressure_policy = BackpressurePolicy::DROP_NEWEST;
+            else if (pol == "DROP_OLDEST") cfg.consumers.backpressure_policy = BackpressurePolicy::DROP_OLDEST;
+            else                           cfg.consumers.backpressure_policy = BackpressurePolicy::BLOCK;
+        }
     }
 
     // ── conflation ────────────────────────────────────────────────────────────

@@ -148,7 +148,10 @@ private:
         case MsgType::L2_DIFF: {
             L2Diff diff;
             std::memcpy(&diff, slot.payload, sizeof(L2Diff));
-            diff.recv_ts_ns = slot.header.ingress_ts_ns;
+            // ingress_ts_ns is already in the payload (set at WebSocket recv);
+            // also propagate from header for robustness in case of older writers.
+            if (diff.ingress_ts_ns == 0)
+                diff.ingress_ts_ns = slot.header.ingress_ts_ns;
             on_l2_diff(diff);
             break;
         }
@@ -173,7 +176,8 @@ private:
         auto& tracker = get_or_create_tracker(diff.symbol);
         tracker.on_diff(diff, [&](const L2Diff& ready) {
             state.book.apply(ready);
-            deliver_update(state, ready.first_update_id, ready.last_update_id);
+            deliver_update(state, ready.first_update_id, ready.last_update_id,
+                           ready.ingress_ts_ns);
         });
     }
 
@@ -185,33 +189,51 @@ private:
         auto& tracker = get_or_create_tracker(snap.symbol);
         tracker.on_snapshot(snap, [&](const L2Diff& buffered) {
             state.book.apply(buffered);
-            deliver_update(state, buffered.first_update_id, buffered.last_update_id);
+            deliver_update(state, buffered.first_update_id, buffered.last_update_id,
+                           buffered.ingress_ts_ns);
         });
     }
 
     // ── Deliver an update to all consumers ───────────────────────────────────
+    // ingress_ts is the t_ingress stamp from WebSocket recv, preserved end-to-end
+    // so consumers can compute exact ingress-to-egress latency.
     void deliver_update(SymbolState& state,
-                        uint64_t first_id, uint64_t last_id) {
+                        uint64_t first_id, uint64_t last_id,
+                        uint64_t ingress_ts) {
         if (last_id <= state.last_delivered_id) return;  // conflation dedup
 
         const bool tob = (state.policy == ConflationPolicy::TOP_OF_BOOK);
         L2Diff out{};
         state.book.fill_update(out, tob, first_id, last_id);
-        out.recv_ts_ns = wall_ns();
+        out.ingress_ts_ns       = ingress_ts;  // preserve original t_ingress
         state.last_delivered_id = last_id;
 
-        // Write to all consumer ring buffers
-        for (auto& eg : egress_) {
-            // Respect consumer credits (non-blocking drop on backpressure)
-            if (eg.ring.credits_snapshot() <= 0) continue;
+        const uint64_t bp_timeout_ns =
+            static_cast<uint64_t>(cfg_.consumers.bp_timeout_ms) * 1'000'000ULL;
 
-            RingSlot* slot = eg.ring.try_claim();
-            if (!slot) continue;  // consumer lagging; drop rather than block
+        // Write to all consumer ring buffers using configured backpressure policy
+        for (auto& eg : egress_) {
+            RingSlot* slot = nullptr;
+            switch (cfg_.consumers.backpressure_policy) {
+            case BackpressurePolicy::BLOCK:
+                slot = eg.ring.try_claim_block(bp_timeout_ns);
+                break;
+            case BackpressurePolicy::DROP_OLDEST:
+                slot = eg.ring.try_claim_drop_oldest();
+                break;
+            case BackpressurePolicy::DROP_NEWEST:
+            default:
+                slot = eg.ring.try_claim();
+                break;
+            }
+            if (!slot) continue;
 
             slot->header.type          = MsgType::L2_DIFF;
             slot->header.shard_id      = static_cast<uint8_t>(shard_id_);
+            slot->header.flags         = 0;
+            slot->header.frag_count    = 1;
             slot->header.payload_bytes = sizeof(L2Diff);
-            slot->header.ingress_ts_ns = now_ns();
+            slot->header.ingress_ts_ns = out.ingress_ts_ns;
             std::memcpy(slot->payload, &out, sizeof(L2Diff));
             eg.ring.commit_write(slot);
             ++eg.msgs_written;

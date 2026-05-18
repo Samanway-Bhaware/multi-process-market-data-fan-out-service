@@ -1,0 +1,27 @@
+RingBuffer.SingleThreadedPushPop 3 0.0050036
+RingBuffer.SPSCThroughput 3 0.0783828
+RingBuffer.CreditFlowControl 3 0.00316414
+RingBuffer.WrapAround 3 0.00288825
+ConsistentHash.HRWDeterministic 3 0.00471942
+ConsistentHash.HRWDistribution 3 0.0039309
+ConsistentHash.HRWMinimalDisruption 3 0.00272937
+ConsistentHash.VNodeRingLookup 3 0.00266651
+ConsistentHash.VNodeRingRemoveShard 3 0.00267181
+SequenceTracker.InitialBuffering 3 0.00248954
+SequenceTracker.SnapshotAnchorsAndAppliesBuffer 3 0.00207361
+SequenceTracker.NormalDelivery 3 0.0024104
+SequenceTracker.GapDetection 3 0.00262361
+SequenceTracker.StaleEventsDiscarded 3 0.00252963
+BinanceAnchoring.NominalPath 5 0.00135782
+BinanceAnchoring.AllEventsDiscarded 5 0.00185408
+BinanceAnchoring.AnchoringFailure 5 0.00177069
+BinanceAnchoring.GapDetectedInSynced 4 0.00126154
+BinanceAnchoring.StaleEventDiscarded 5 0.00108316
+BinanceAnchoring.MaxBufferEvictsOldest 5 0.00130197
+ClockResolution.MonotonicRawResolution 0 0
+ClockResolution.RealtimeResolution 5 0.00100011
+ClockResolution.MonotonicityNowNs 5 0.00704586
+ClockResolution.WallNsResolution 5 0.00191373
+ClockResolution.MacroTypes 4 0.00136839
+ClockResolution.RingFloorMatchesClockRes 3 0.00692513
+---

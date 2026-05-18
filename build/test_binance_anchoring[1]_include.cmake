@@ -1,0 +1,5 @@
+if(EXISTS "/Users/samanway/Desktop/qrt/build/test_binance_anchoring[1]_tests.cmake")
+  include("/Users/samanway/Desktop/qrt/build/test_binance_anchoring[1]_tests.cmake")
+else()
+  add_test(test_binance_anchoring_NOT_BUILT test_binance_anchoring_NOT_BUILT)
+endif()

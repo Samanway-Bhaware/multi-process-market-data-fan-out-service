@@ -1,0 +1,42 @@
+{
+  "tests": 6,
+  "name": "AllTests",
+  "testsuites": [
+    {
+      "name": "BinanceAnchoring",
+      "tests": 6,
+      "testsuite": [
+        {
+          "name": "NominalPath",
+          "file": "\/Users\/samanway\/Desktop\/qrt\/tests\/test_binance_anchoring.cpp",
+          "line": 50
+        },
+        {
+          "name": "AllEventsDiscarded",
+          "file": "\/Users\/samanway\/Desktop\/qrt\/tests\/test_binance_anchoring.cpp",
+          "line": 92
+        },
+        {
+          "name": "AnchoringFailure",
+          "file": "\/Users\/samanway\/Desktop\/qrt\/tests\/test_binance_anchoring.cpp",
+          "line": 112
+        },
+        {
+          "name": "GapDetectedInSynced",
+          "file": "\/Users\/samanway\/Desktop\/qrt\/tests\/test_binance_anchoring.cpp",
+          "line": 133
+        },
+        {
+          "name": "StaleEventDiscarded",
+          "file": "\/Users\/samanway\/Desktop\/qrt\/tests\/test_binance_anchoring.cpp",
+          "line": 167
+        },
+        {
+          "name": "MaxBufferEvictsOldest",
+          "file": "\/Users\/samanway\/Desktop\/qrt\/tests\/test_binance_anchoring.cpp",
+          "line": 190
+        }
+      ]
+    }
+  ]
+}

@@ -30,7 +30,7 @@ add_link_options(
 include_directories(${PROJECT_SOURCE_DIR}/include)
 
 # ─── Dependencies ────────────────────────────────────────────────────────────
-find_package(Boost 1.81 REQUIRED COMPONENTS system)
+find_package(Boost 1.81 REQUIRED)
 find_package(OpenSSL REQUIRED)
 find_package(Threads REQUIRED)
 
@@ -45,7 +45,7 @@ add_library(mktdata_common STATIC
   src/common/config.cpp
 )
 target_link_libraries(mktdata_common PUBLIC
-  yaml-cpp
+  yaml-cpp::yaml-cpp
   Threads::Threads
 )
 target_include_directories(mktdata_common PUBLIC
@@ -59,18 +59,14 @@ add_executable(ingress
 )
 target_link_libraries(ingress PRIVATE
   mktdata_common
-  Boost::system
+  Boost::headers
   OpenSSL::SSL
   OpenSSL::Crypto
   nlohmann_json::nlohmann_json
-  rt        # shm_open on Linux
+  $<$<NOT:$<PLATFORM_ID:Darwin>>:rt>
 )
-# macOS uses -framework Security instead of librt
 if(APPLE)
   target_link_libraries(ingress PRIVATE "-framework Security")
-  target_link_options(ingress PRIVATE "-undefined dynamic_lookup")
-else()
-  target_link_libraries(ingress PRIVATE rt)
 endif()
 
 # ─── Shard worker binary ──────────────────────────────────────────────────────
@@ -131,10 +127,29 @@ if(GTest_FOUND)
     GTest::gtest_main
   )
 
+  add_executable(test_binance_anchoring
+    tests/test_binance_anchoring.cpp
+  )
+  target_link_libraries(test_binance_anchoring PRIVATE
+    mktdata_common
+    GTest::gtest_main
+  )
+
+  add_executable(test_clock_resolution
+    tests/test_clock_resolution.cpp
+  )
+  target_link_libraries(test_clock_resolution PRIVATE
+    mktdata_common
+    GTest::gtest_main
+    $<$<NOT:$<PLATFORM_ID:Darwin>>:rt>
+  )
+
   include(GoogleTest)
   gtest_discover_tests(test_ring_buffer)
   gtest_discover_tests(test_consistent_hash)
   gtest_discover_tests(test_sequence_tracker)
+  gtest_discover_tests(test_binance_anchoring)
+  gtest_discover_tests(test_clock_resolution)
 else()
   message(WARNING "GTest not found – unit tests will not be built")
 endif()
